@@ -1,0 +1,97 @@
+{
+  "schema_version": "capnproto-codecert-citation-audit-summary-v1",
+  "manuscript": "docs/REPORT.md",
+  "manuscript_commit": "3a37cdd40476c3b1bd8a200e4aeae5a3bbe5f83d",
+  "parse_model": "gemini-4-hydrogen-tiered-high",
+  "compare_model": "gemini-4-hydrogen-tiered-high",
+  "claim_model": "gemini-4-hydrogen-tiered-high",
+  "ok": true,
+  "status": "OK",
+  "total_references": 7,
+  "verified_count": 7,
+  "correct_count": 5,
+  "software_and_archive_verified_count": 2,
+  "minor_inconsistency": 0,
+  "major_inconsistency": 0,
+  "fabricated_references": 0,
+  "unresolved_count": 0,
+  "skipped_count": 2,
+  "claim_fact_check": {
+    "fulltext_checked_claims": 4,
+    "supported": 4,
+    "inconclusive": 0,
+    "contradicted": 0,
+    "no_fulltext": 20
+  },
+  "references": [
+    {
+      "ref_id": "ref-1",
+      "status": "SKIPPED",
+      "local_pin_verified": true,
+      "matched_source": "upstream_git_pin",
+      "title": "Cap'n Proto: Insanely Fast Data Interchange Format and RPC System (v1.6.1)",
+      "year": "2026",
+      "url": "https://github.com/capnproto/capnproto/tree/v1.6.1"
+    },
+    {
+      "ref_id": "ref-2",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "The Lean 4 Theorem Prover and Programming Language",
+      "year": "2021",
+      "doi": "10.1007/978-3-030-79876-5_37",
+      "openalex_id": "W3178506813",
+      "fulltext_source": "openalex"
+    },
+    {
+      "ref_id": "ref-3",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "AddressSanitizer: a fast address sanity checker",
+      "year": "2012",
+      "doi": null,
+      "openalex_id": "W1878544538",
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-4",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "HTTP/1.1",
+      "year": "2022",
+      "doi": "10.17487/rfc9112",
+      "openalex_id": "W4286296264",
+      "fulltext_source": "publisher"
+    },
+    {
+      "ref_id": "ref-5",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "The WebSocket Protocol",
+      "year": "2011",
+      "doi": "10.17487/rfc6455",
+      "openalex_id": "W2182238969",
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-6",
+      "status": "CORRECT",
+      "matched_source": "openalex",
+      "title": "Compression Extensions for WebSocket",
+      "year": "2015",
+      "doi": "10.17487/rfc7692",
+      "openalex_id": "W2236003391",
+      "fulltext_source": null
+    },
+    {
+      "ref_id": "ref-7",
+      "status": "SKIPPED",
+      "local_pin_verified": true,
+      "matched_source": "zenodo_doi_pin",
+      "title": "ConstellationCore v1.8.0: Pure-Init Lean 4.37.0 Shared Proof Canon",
+      "year": "2026",
+      "doi": "10.5281/zenodo.25642332",
+      "concept_doi": "10.5281/zenodo.25448872"
+    }
+  ]
+}
