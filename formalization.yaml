@@ -25,8 +25,8 @@ project:
     + `100` reject, `agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`,
     `PASS_EXACT_PARITY`, `CLEAR_PUBLIC_PATCHED_UPSTREAM`, 0 `extern "C"`), catches 10/10 historical
     and mutant reversions in isolated `TemporaryDirectory()` runs (`live_repo_unchanged = true`),
-    and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 2.0428% (104 / 5,091 project-owned
-    LOC excluding 5,169 code LOC vendored canon; 10,260 full-repo LOC, full-repo ratio 1.0136%,
+    and enforces an Anti-Goodhart Dual-TCB Tier-1 boundary of 2.0572% (105 / 5,104 project-owned
+    LOC excluding 5,169 code LOC vendored canon; 10,273 full-repo LOC, full-repo ratio 1.0221%,
     0-LOC delta vs `rc trust-audit boundary` with `boundary_loc = 0`). Independently replayable
     across 5/5 Lean 4 kernels.
   authors:

@@ -9,7 +9,7 @@ def m1Seg2Words : Nat := 8
 def m1PadOff : Nat := 7
 def m1IsDoubleFar : Nat := 1
 def m1PadKind : Nat := 2
-def m1PadIsDoubleFar : Nat := 0
+def m1TargetSegId : Nat := 2
 def m1TargetOff : Nat := 0
 def m1ObjWords : Nat := 2
 

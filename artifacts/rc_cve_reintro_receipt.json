@@ -16,7 +16,7 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 28.87,
+      "duration_sec": 6.655,
       "matched_tokens": [
         "WITNESS_H1_LIST_BUILDER_OFFSET_OOB",
         "WITNESS_H1_LIST_BUILDER_OFFSET_OOB"
@@ -33,14 +33,14 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 17.484,
+      "duration_sec": 6.473,
       "matched_tokens": [
         "WITNESS_H2_SEGMENT_TABLE_OVERFLOW",
         "WITNESS_H2_SEGMENT_TABLE_OVERFLOW"
       ],
       "missing_tokens": [],
       "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H2_SEGMENT_TABLE_OVERFLOW', 'WITNESS_H2_SEGMENT_TABLE_OVERFLOW']",
-      "stdout_tail": "e after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==866==ABORTING\nWITNESS_H2_SEGMENT_TABLE_OVERFLOW: reverted serialize.c++ triggered overflow/ASan (c1=1, c2=1)",
+      "stdout_tail": " after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1974==ABORTING\nWITNESS_H2_SEGMENT_TABLE_OVERFLOW: reverted serialize.c++ triggered overflow/ASan (c1=1, c2=1)",
       "stderr_tail": ""
     },
     {
@@ -50,7 +50,7 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 13.63,
+      "duration_sec": 6.867,
       "matched_tokens": [
         "WITNESS_H3_SCHEMA_GROUP_SCOPE_BYPASS",
         "WITNESS_H3_SCHEMA_GROUP_SCOPE_BYPASS"
@@ -67,14 +67,14 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 16.064,
+      "duration_sec": 6.758,
       "matched_tokens": [
         "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB",
         "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB"
       ],
       "missing_tokens": [],
       "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB', 'WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB']",
-      "stdout_tail": "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB: wrap=1 oob=0",
+      "stdout_tail": "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB: wrap=1 oob=1",
       "stderr_tail": ""
     },
     {
@@ -84,7 +84,7 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 14.977,
+      "duration_sec": 5.663,
       "matched_tokens": [
         "WITNESS_H5_HTTP_CHUNK_OVERFLOW",
         "WITNESS_H5_HTTP_CHUNK_OVERFLOW"
@@ -101,7 +101,7 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 8.77,
+      "duration_sec": 5.454,
       "matched_tokens": [
         "WITNESS_H6_HTTP_NEGATIVE_CL_OR_HEADER_SMUGGLE",
         "WITNESS_H6_HTTP_NEGATIVE_CL_OR_HEADER_SMUGGLE"
@@ -118,7 +118,7 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 7.696,
+      "duration_sec": 6.19,
       "matched_tokens": [
         "WITNESS_H7_WS_CONTROL_LEAK_OR_LIMIT_BYPASS",
         "WITNESS_H7_WS_CONTROL_LEAK_OR_LIMIT_BYPASS"
@@ -135,7 +135,7 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 6.898,
+      "duration_sec": 7.706,
       "matched_tokens": [
         "WITNESS_H8_ZLIB_UINT_TRUNCATION",
         "WITNESS_H8_ZLIB_UINT_TRUNCATION"
@@ -152,14 +152,14 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 7.026,
+      "duration_sec": 6.567,
       "matched_tokens": [
         "WITNESS_M1_DOUBLE_FAR_PAD_OOB",
         "WITNESS_M1_DOUBLE_FAR_PAD_OOB"
       ],
       "missing_tokens": [],
       "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M1_DOUBLE_FAR_PAD_OOB', 'WITNESS_M1_DOUBLE_FAR_PAD_OOB']",
-      "stdout_tail": "ack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1299==ABORTING\nWITNESS_M1_DOUBLE_FAR_PAD_OOB: reverted followFars triggered OOB/ASan on double-far pad",
+      "stdout_tail": "ack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==2398==ABORTING\nWITNESS_M1_DOUBLE_FAR_PAD_OOB: reverted followFars triggered OOB/ASan on double-far pad",
       "stderr_tail": ""
     },
     {
@@ -169,7 +169,7 @@
       "passed": true,
       "verdict": "PASS_BUG_CAUGHT",
       "exit_code": 1,
-      "duration_sec": 6.555,
+      "duration_sec": 7.49,
       "matched_tokens": [
         "WITNESS_M2_NESTING_LIMIT_BYPASS",
         "WITNESS_M2_NESTING_LIMIT_BYPASS"
@@ -180,7 +180,7 @@
       "stderr_tail": ""
     }
   ],
-  "generated_utc": "2026-12-26T01:52:38Z",
+  "generated_utc": "2026-12-26T02:13:32Z",
   "gpu_vram_mib": 0,
   "read_only": true,
   "receipt_written": false,

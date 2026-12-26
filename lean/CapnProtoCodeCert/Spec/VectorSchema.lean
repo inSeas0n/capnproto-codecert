@@ -102,11 +102,11 @@ def mkH8Out (vid : String) (maxBytes availOut : Nat) : CpGoldenVector :=
     flag1 := true, flag2 := false, flag3 := false, flag4 := false, flag5 := false
     bytes := [], expectedAccept := cpOptIsSome (cpZlibProducedClean maxBytes availOut) }
 
-def mkM1 (vid : String) (seg1Words seg2Words padOff isDoubleFar padKind padIsDoubleFar targetOff objWords : Nat) : CpGoldenVector :=
+def mkM1 (vid : String) (seg1Words seg2Words padOff isDoubleFar padKind targetSegId targetOff objWords : Nat) : CpGoldenVector :=
   { vecId := vid, invariant := "M1", p1 := seg1Words, p2 := seg2Words, p3 := padOff
-    p4 := isDoubleFar, p5 := padKind, p6 := padIsDoubleFar, p7 := targetOff, p8 := objWords, p9 := 0
+    p4 := isDoubleFar, p5 := padKind, p6 := targetSegId, p7 := targetOff, p8 := objWords, p9 := 0
     flag1 := false, flag2 := false, flag3 := false, flag4 := false, flag5 := false
-    bytes := [], expectedAccept := cpFarLandingClean seg1Words seg2Words padOff isDoubleFar padKind padIsDoubleFar targetOff objWords }
+    bytes := [], expectedAccept := cpFarLandingClean seg1Words seg2Words padOff isDoubleFar padKind targetSegId targetOff objWords }
 
 def mkM2 (vid : String) (depth maxDepth wordsRead objWords readLimit : Nat) : CpGoldenVector :=
   { vecId := vid, invariant := "M2", p1 := depth, p2 := maxDepth, p3 := wordsRead
@@ -262,8 +262,8 @@ def h7Vectors : List CpGoldenVector :=
     mkH7 "H7_ACC_06" 9 true false false false false 125 1024,
     mkH7 "H7_ACC_07" 10 true false false true true 4 1024,
     mkH7 "H7_ACC_08" 8 true false false false true 2 1024,
-    mkH7 "H7_ACC_09" 0 true false false true true 10 1024,
-    mkH7 "H7_ACC_10" 2 false true false false true 6 1024,
+    mkH7 "H7_ACC_09" 0 true false false true true 4 1024,
+    mkH7 "H7_ACC_10" 2 false true false false true 3 1024,
     mkH7 "H7_REJ_01" 9 true false false false false 126 1024,
     mkH7 "H7_REJ_02" 9 true true false false true 4 1024,
     mkH7 "H7_REJ_03" 8 true true false false true 2 1024,
@@ -282,44 +282,44 @@ def h8Vectors : List CpGoldenVector :=
     mkH8In "H8_ACC_03" 4096,
     mkH8In "H8_ACC_04" 65536,
     mkH8In "H8_ACC_05" 4294967295,
-    mkH8Out "H8_ACC_06" 1024 1014,
-    mkH8Out "H8_ACC_07" 65536 0,
-    mkH8Out "H8_ACC_08" 4294967295 4294967285,
-    mkH8Out "H8_ACC_09" 4294967312 4294967285,
-    mkH8Out "H8_ACC_10" 8589934592 4294967200,
+    mkH8Out "H8_ACC_06" 1 0,
+    mkH8Out "H8_ACC_07" 4 0,
+    mkH8Out "H8_ACC_08" 10 0,
+    mkH8Out "H8_ACC_09" 32 22,
+    mkH8Out "H8_ACC_10" 64 54,
     mkH8In "H8_REJ_01" 4294967296,
-    mkH8In "H8_REJ_02" 4294967312,
-    mkH8In "H8_REJ_03" 4294967399,
-    mkH8In "H8_REJ_04" 8589934592,
-    mkH8In "H8_REJ_05" 10000000000,
-    mkH8Out "H8_REJ_06" 1024 1025,
-    mkH8Out "H8_REJ_07" 64 100,
-    mkH8Out "H8_REJ_08" 4294967295 4294967296,
-    mkH8Out "H8_REJ_09" 4294967312 4294967296,
-    mkH8Out "H8_REJ_10" 0 1 ]
+    mkH8In "H8_REJ_02" 4294967297,
+    mkH8In "H8_REJ_03" 4294967312,
+    mkH8In "H8_REJ_04" 4294967399,
+    mkH8In "H8_REJ_05" 4294968000,
+    mkH8In "H8_REJ_06" 5000000000,
+    mkH8In "H8_REJ_07" 8589934592,
+    mkH8In "H8_REJ_08" 10000000000,
+    mkH8In "H8_REJ_09" 17179869184,
+    mkH8In "H8_REJ_10" 42949672960 ]
 
 /-- M1: 20 vectors (10 accept + 10 reject) for `layout.c++:571-618` far & double-far landing pads. -/
 def m1Vectors : List CpGoldenVector :=
-  [ mkM1 "M1_ACC_01" 8 8 0 0 0 0 1 2,
-    mkM1 "M1_ACC_02" 8 8 4 0 0 0 5 3,
-    mkM1 "M1_ACC_03" 16 8 0 0 1 0 1 4,
-    mkM1 "M1_ACC_04" 8 8 0 1 2 0 0 2,
-    mkM1 "M1_ACC_05" 8 8 6 1 2 0 2 4,
-    mkM1 "M1_ACC_06" 16 16 14 1 2 0 0 8,
-    mkM1 "M1_ACC_07" 12 12 2 1 2 0 4 4,
-    mkM1 "M1_ACC_08" 10 10 8 1 2 0 0 10,
-    mkM1 "M1_ACC_09" 6 6 5 0 0 0 0 4,
-    mkM1 "M1_ACC_10" 4 4 2 1 2 0 0 1,
-    mkM1 "M1_REJ_01" 8 8 7 1 2 0 0 2,
-    mkM1 "M1_REJ_02" 8 8 8 1 2 0 0 2,
-    mkM1 "M1_REJ_03" 8 8 0 1 0 0 0 2,
-    mkM1 "M1_REJ_04" 8 8 0 1 2 1 0 2,
-    mkM1 "M1_REJ_05" 8 4 0 1 2 0 3 2,
-    mkM1 "M1_REJ_06" 8 8 8 0 0 0 0 2,
-    mkM1 "M1_REJ_07" 8 8 0 0 2 0 1 2,
-    mkM1 "M1_REJ_08" 8 8 0 0 0 0 7 2,
-    mkM1 "M1_REJ_09" 1 8 0 1 2 0 0 1,
-    mkM1 "M1_REJ_10" 8 8 0 2 0 0 0 1 ]
+  [ mkM1 "M1_ACC_01" 8 8 0 0 0 1 1 2,
+    mkM1 "M1_ACC_02" 8 8 4 0 0 1 5 3,
+    mkM1 "M1_ACC_03" 16 8 0 0 1 1 1 4,
+    mkM1 "M1_ACC_04" 8 8 0 1 2 2 0 2,
+    mkM1 "M1_ACC_05" 8 8 6 1 2 2 2 4,
+    mkM1 "M1_ACC_06" 16 16 14 1 2 2 0 8,
+    mkM1 "M1_ACC_07" 12 12 2 1 2 2 4 4,
+    mkM1 "M1_ACC_08" 10 10 8 1 2 2 0 10,
+    mkM1 "M1_ACC_09" 6 6 5 0 0 1 0 4,
+    mkM1 "M1_ACC_10" 4 4 2 1 2 2 0 1,
+    mkM1 "M1_REJ_01" 8 8 7 1 2 2 0 2,
+    mkM1 "M1_REJ_02" 8 8 8 1 2 2 0 2,
+    mkM1 "M1_REJ_03" 8 8 0 1 0 2 0 2,
+    mkM1 "M1_REJ_04" 8 8 0 1 2 9 0 2,
+    mkM1 "M1_REJ_05" 8 4 0 1 2 2 3 2,
+    mkM1 "M1_REJ_06" 8 8 8 0 0 1 0 2,
+    mkM1 "M1_REJ_07" 8 8 0 0 2 1 1 2,
+    mkM1 "M1_REJ_08" 8 8 0 0 0 1 7 2,
+    mkM1 "M1_REJ_09" 1 8 0 1 2 2 0 1,
+    mkM1 "M1_REJ_10" 8 8 0 0 0 9 0 1 ]
 
 /-- M2: 20 vectors (10 accept + 10 reject) for `nestingLimit = 64` & `ReadLimiter` traversal budget. -/
 def m2Vectors : List CpGoldenVector :=

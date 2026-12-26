@@ -6,7 +6,7 @@ open ConstellationCore.ByteSec
 open ConstellationCore.CryptoPrim
 
 /-- Maximum accumulator before multiplying by 16 in `uint64_t`: `(2^64 - 1) >>> 4 = 0x0FFFFFFFFFFFFFFF`
-    (`kj/compat/http.c++:1471`). -/
+    (`kj/compat/http.c++:1475-1476`). -/
 def CP_HEX_CHUNK_PRE_LIMIT : Nat := 1152921504606846975
 
 /-- Decode a single ASCII hexadecimal byte (`'0'..'9'`, `'a'..'f'`, `'A'..'F'`). -/
@@ -16,8 +16,8 @@ def cpHexDigit (b : Nat) : Option Nat :=
   else if decide (65 ≤ b) && decide (b ≤ 70) then some (b - 55)
   else none
 
-/-- Recursive accumulator for `HttpChunkedEntityReader::readChunkHeader` (`kj/compat/http.c++:1456-1476`)
-    with `KJ_REQUIRE(value <= (uint64_t(kj::maxValue) >> 4))`. -/
+/-- Recursive accumulator for `HttpInputStreamImpl::readChunkHeader` (`kj/compat/http.c++:1456-1479`)
+    with `KJ_REQUIRE(value <= (uint64_t(kj::maxValue) >> 4))` (`kj/compat/http.c++:1475-1476`). -/
 def cpParseChunkHexAux : List Nat → Nat → Option Nat
   | [], acc => some acc
   | b :: rest, acc =>

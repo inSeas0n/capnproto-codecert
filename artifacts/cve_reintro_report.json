@@ -50,7 +50,7 @@
       "expected_witness_token": "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB",
       "exit_code": 1,
       "verdict": "PASS_BUG_CAUGHT",
-      "witness_line": "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB: wrap=1 oob=0",
+      "witness_line": "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB: wrap=1 oob=1",
       "passed": true
     },
     {

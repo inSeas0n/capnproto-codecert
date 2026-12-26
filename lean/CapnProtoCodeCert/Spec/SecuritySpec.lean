@@ -35,15 +35,17 @@ def SegmentTableBoundsSpec (chk : Nat → Nat → Nat → Nat → Nat → Bool) 
     seg0Words + seg1Words ≤ travLimit ∧
     seg0Words + seg1Words < POW64
 
-/-- P1/M1 (Mutant, `layout.c++` `followFars`): Far and double-far landing pads stay inside
-    their target segments (`1` word single-far, `2` words double-far), enforce landing-pad
-    kind consistency, keep the dereferenced object span in bounds, and preserve 8-byte alignment. -/
+/-- P1/M1 (Mutant, `layout.c++:571-618` `followFars`): Far and double-far landing pads resolve
+    a valid segment (`targetSegId = 1` single-far, `2` double-far), stay inside their target
+    segments (`1` word single-far, `2` words double-far), enforce landing-pad kind consistency,
+    keep the dereferenced object span in bounds, and preserve 8-byte alignment. -/
 def FarLandingPadSpec (chk : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Prop :=
-  ∀ seg1Words seg2Words padOff isDoubleFar padKind padIsDoubleFar targetOff objWords : Nat,
-    chk seg1Words seg2Words padOff isDoubleFar padKind padIsDoubleFar targetOff objWords = true →
+  ∀ seg1Words seg2Words padOff isDoubleFar padKind targetSegId targetOff objWords : Nat,
+    chk seg1Words seg2Words padOff isDoubleFar padKind targetSegId targetOff objWords = true →
     (targetOff * 8) % 8 = 0 ∧
-    ((isDoubleFar = 0 ∧ padOff + 1 ≤ seg1Words ∧ padKind < 2 ∧ targetOff + objWords ≤ seg1Words) ∨
-     (isDoubleFar = 1 ∧ padOff + 2 ≤ seg1Words ∧ padKind = 2 ∧ padIsDoubleFar = 0 ∧
+    ((isDoubleFar = 0 ∧ padOff + 1 ≤ seg1Words ∧ padKind < 2 ∧ targetSegId = 1 ∧
+      targetOff + objWords ≤ seg1Words) ∨
+     (isDoubleFar = 1 ∧ padOff + 2 ≤ seg1Words ∧ padKind = 2 ∧ targetSegId = 2 ∧
       targetOff + objWords ≤ seg2Words))
 
 /-- P1/M2 (Mutant, `layout.c++` `nestingLimit` & `arena.h` `ReadLimiter`): Operational

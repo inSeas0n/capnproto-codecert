@@ -95,19 +95,17 @@ def _run_bash(script: str, cwd: Path, timeout_sec: int = 240) -> subprocess.Comp
 
 
 def _header_key(src_root: Path, tu_rel: str) -> str:
-    """Hash TU source plus core headers in its component so header patches bust cache cleanly."""
+    """Hash TU source plus all headers in its component tree so any header patch busts cache."""
     h = hashlib.sha256()
-    h.update((src_root / tu_rel).read_bytes().replace(b"\r\n", b"\n"))
-    if tu_rel.startswith("capnp/"):
-        for hdr in ("capnp/layout.h", "capnp/arena.h", "capnp/serialize.h", "capnp/schema-loader.h"):
-            hp = src_root / hdr
-            if hp.is_file():
-                h.update(hp.read_bytes().replace(b"\r\n", b"\n"))
-    elif tu_rel.startswith("kj/compat/"):
-        for hdr in ("kj/compat/http.h", "kj/compat/gzip.h"):
-            hp = src_root / hdr
-            if hp.is_file():
-                h.update(hp.read_bytes().replace(b"\r\n", b"\n"))
+    tu_path = src_root / tu_rel
+    h.update(tu_path.read_bytes().replace(b"\r\n", b"\n"))
+    comp_dir = tu_path.parent
+    for hdr_dir in (comp_dir, comp_dir.parent):
+        if hdr_dir != src_root and hdr_dir.is_dir():
+            for hp in sorted(hdr_dir.glob("*.h")):
+                if hp.is_file():
+                    h.update(hp.name.encode("utf-8"))
+                    h.update(hp.read_bytes().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:16]
 
 

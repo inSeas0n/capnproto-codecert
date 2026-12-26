@@ -29,7 +29,7 @@ Part of the **@inSeas0n Formal Verification Constellation** — building on [`Co
 | **Live 45-TU C++17 ASan+UBSan Parity** | **200/200** deterministic Lean-emitted vectors (**100** accept / **100** reject, `agreement_rate = 1.0`, `pearson_r = 1.0`, `max_abs_drift = 0.0`, `PASS_EXACT_PARITY`, **0** `extern "C"`) | [`artifacts/parity_report.json`](artifacts/parity_report.json) |
 | **`BugInjection/` & CVE-Reintro** | **10/10** machine-checked disproofs (`0 sorry`) & **10/10** isolated `TemporaryDirectory()` catches (`PASS_BUG_CAUGHT`, `live_repo_unchanged = true`) | [`artifacts/cve_reintro_report.json`](artifacts/cve_reintro_report.json) |
 | **Negative Controls** | **10/10** lowercase `lean/neg/neg_01..10_*.lean` fail kernel checking (`rc = 1`) | [`lean/neg/`](lean/neg/) |
-| **Anti-Goodhart Dual TCB** | **2.0428%** Tier-1 (`104 / 5,091` project-owned LOC, vendor excluded; **1.0136%** across `10,260` full-repo LOC; **0-LOC delta** vs `rc trust-audit boundary`, `boundary_loc = 0`) | [`artifacts/trust_boundary_report.json`](artifacts/trust_boundary_report.json) |
+| **Anti-Goodhart Dual TCB** | **2.0572%** Tier-1 (`105 / 5,104` project-owned LOC, vendor excluded; **1.0221%** across `10,273` full-repo LOC; **0-LOC delta** vs `rc trust-audit boundary`, `boundary_loc = 0`) | [`artifacts/trust_boundary_report.json`](artifacts/trust_boundary_report.json) |
 | **Live Upstream Security Status** | `CLEAR_PUBLIC_PATCHED_UPSTREAM` (`0` unpatched defects, `auto_embargo_latched = false`, defensive-only) | [`artifacts/live_audit_report.json`](artifacts/live_audit_report.json) |
 
 ---

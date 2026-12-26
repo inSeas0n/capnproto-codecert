@@ -44,8 +44,8 @@ abstract: >-
   lowercase failing negative controls, 200/200 live 45-TU C++17 ASan+UBSan parity vectors
   (100 accept + 100 reject, r = 1.0, max_abs_drift = 0.0, PASS_EXACT_PARITY, 0 extern "C"),
   10/10 isolated TempDir CVE-reintroduction kills (live_repo_unchanged = true), and an
-  Anti-Goodhart Dual-TCB Tier-1 boundary of 2.0428% (104 / 5,091 project-owned LOC; 1.0136%
-  across 10,260 full-repo LOC including 5,169 code LOC vendored canon; 0-LOC delta vs rc
+  Anti-Goodhart Dual-TCB Tier-1 boundary of 2.0572% (105 / 5,104 project-owned LOC; 1.0221%
+  across 10,273 full-repo LOC including 5,169 code LOC vendored canon; 0-LOC delta vs rc
   trust-audit boundary). Independent personal research by Jordan D. Endres with AI assistance
   from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by Cloudflare,
   Sandstorm Development Group, the Cap'n Proto maintainers, Google LLC, or Google DeepMind.

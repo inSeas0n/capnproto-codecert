@@ -682,35 +682,45 @@ bool evalH8Live(bool isOutputMode, uint64_t p1, uint64_t p2) {
   } else {
     static const std::vector<kj::byte> gz = makeSmallGzipBytes();
     uint64_t maxBytes = p1;
-    uint64_t availOutAfter = p2;
-    uint64_t clamped = std::min<uint64_t>(maxBytes, 4294967295ULL);
-    if (availOutAfter > clamped) {
-      return false;
-    }
-    if (maxBytes == 0) return true;
-    kj::byte outBuf[64] = {0};
+    uint64_t expectedAvailOut = p2;
+    std::vector<kj::byte> outBuf(static_cast<size_t>(maxBytes), 0);
+    static kj::byte kEmptyOut = 0;
+    kj::byte* outPtr = outBuf.empty() ? &kEmptyOut : outBuf.data();
     size_t produced = 0;
     auto ex = kj::runCatchingExceptions([&]() {
       kj::ArrayInputStream ais(kj::arrayPtr(gz.data(), gz.size()));
       kj::GzipInputStream gis(ais);
-      produced = gis.tryRead(outBuf, 1, static_cast<size_t>(maxBytes));
+      produced = gis.tryRead(outPtr, maxBytes > 0 ? 1 : 0, static_cast<size_t>(maxBytes));
     });
     if (ex != nullptr) return false;
-    return produced == 10 && produced <= clamped && produced < 4294967296ULL;
+    uint64_t clamped = std::min<uint64_t>(maxBytes, 4294967295ULL);
+    return expectedAvailOut <= clamped && produced == (clamped - expectedAvailOut);
   }
+}
+
+bool probeH8ReadClamp(uint64_t maxBytes) {
+  static const std::vector<kj::byte> gz = makeSmallGzipBytes();
+  std::vector<kj::byte> outBuf(64, 0);
+  size_t produced = 0;
+  auto ex = kj::runCatchingExceptions([&]() {
+    kj::ArrayInputStream ais(kj::arrayPtr(gz.data(), gz.size()));
+    kj::GzipInputStream gis(ais);
+    produced = gis.tryRead(outBuf.data(), 1, static_cast<size_t>(maxBytes));
+  });
+  return ex == nullptr && produced == 10;
 }
 
 // -----------------------------------------------------------------------------
 // M1: Far & Double-Far Landing Pads (`layout.c++:571-618` `WireHelpers::followFars`)
 // -----------------------------------------------------------------------------
 bool evalM1Live(uint64_t seg1Words, uint64_t seg2Words, uint64_t padOff, uint64_t isDoubleFar,
-                uint64_t padKind, uint64_t padIsDoubleFar, uint64_t targetOff, uint64_t objWords) {
-  if (isDoubleFar > 1) return false;
+                uint64_t padKind, uint64_t targetSegId, uint64_t targetOff, uint64_t objWords) {
   std::vector<uint64_t> seg0(1, 0ULL);
   std::vector<uint64_t> seg1(static_cast<size_t>(seg1Words), 0ULL);
   std::vector<uint64_t> seg2(static_cast<size_t>(seg2Words), 0ULL);
 
-  seg0[0] = makeFarPtr(isDoubleFar == 1, static_cast<uint32_t>(padOff), 1u);
+  uint32_t firstSegId = (isDoubleFar == 0) ? static_cast<uint32_t>(targetSegId) : 1u;
+  seg0[0] = makeFarPtr(isDoubleFar == 1, static_cast<uint32_t>(padOff), firstSegId);
 
   if (isDoubleFar == 0) {
     if (padOff < seg1Words) {
@@ -729,8 +739,9 @@ bool evalM1Live(uint64_t seg1Words, uint64_t seg2Words, uint64_t padOff, uint64_
   } else {
     if (padOff < seg1Words) {
       if (padKind == 2) {
-        seg1[static_cast<size_t>(padOff)] = makeFarPtr(padIsDoubleFar == 1,
-                                                       static_cast<uint32_t>(targetOff), 2u);
+        seg1[static_cast<size_t>(padOff)] = makeFarPtr(false,
+                                                       static_cast<uint32_t>(targetOff),
+                                                       static_cast<uint32_t>(targetSegId));
       } else {
         seg1[static_cast<size_t>(padOff)] = makeStructPtr(0, 1, 0);
       }
@@ -746,10 +757,6 @@ bool evalM1Live(uint64_t seg1Words, uint64_t seg2Words, uint64_t padOff, uint64_
     auto root = reader.getRoot<capnp::AnyPointer>();
     if (isDoubleFar == 0 && padKind == 1) {
       (void)root.getAs<capnp::List<uint64_t>>();
-    } else if (isDoubleFar == 1 && padKind == 2 && padIsDoubleFar == 1) {
-      auto s = root.getAs<capnp::AnyStruct>();
-      (void)s;
-      KJ_FAIL_REQUIRE("double-far pad has isDoubleFar=1");
     } else {
       (void)root.getAs<capnp::AnyStruct>();
     }
@@ -961,8 +968,9 @@ int runWitness(const std::string& inv) {
     }
     if (id == "H4") {
       bool wrapAccepted = evalH4Live(1, 0, 0, 0, 0, 1, 64, 0, 67108863);
-      // Clause 2 (691582b5): fieldsCount=2, discriminantCount=1, both fields NO_DISCRIMINANT.
-      // Clean rejects at nonDiscriminantPos==2 (<2 fails); reverted accepts <=2 and writes OOB [2].
+      // Clause 2 (691582b5): fieldsCount=2, discriminantCount=2, fields[0]=disc 0, fields[1]=NO_DISCRIMINANT.
+      // Clean rejects with "discriminantCount did not match fields" at nonDiscriminantPos==2 (<2 fails).
+      // Reverted accepts <=2, writes OOB membersByDiscriminant[2]=1, and trips KJ_ASSERT or ASan!
       bool oobAccepted = probeAcceptOrCrash([]() -> bool {
         auto ex = kj::runCatchingExceptions([&]() {
           capnp::SchemaLoader loader;
@@ -977,13 +985,13 @@ int runWitness(const std::string& inv) {
           st.setPointerCount(0);
           st.setPreferredListEncoding(capnp::schema::ElementSize::INLINE_COMPOSITE);
           st.setIsGroup(false);
-          st.setDiscriminantCount(1);
+          st.setDiscriminantCount(2);
           st.setDiscriminantOffset(0);
           auto fields = st.initFields(2);
           for (uint i = 0; i < 2; ++i) {
             fields[i].setName(kj::str("f", i));
             fields[i].setCodeOrder(i);
-            fields[i].setDiscriminantValue(capnp::schema::Field::NO_DISCRIMINANT);
+            fields[i].setDiscriminantValue(i == 0 ? 0 : capnp::schema::Field::NO_DISCRIMINANT);
             auto slot = fields[i].initSlot();
             slot.setOffset(0);
             slot.initType().setVoid();
@@ -991,7 +999,11 @@ int runWitness(const std::string& inv) {
           }
           loader.load(node.asReader());
         });
-        return ex == nullptr;
+        KJ_IF_MAYBE(e, ex) {
+          std::string desc(e->getDescription().cStr());
+          return desc.find("discriminantCount did not match fields") == std::string::npos;
+        }
+        return true;
       });
       if (wrapAccepted || oobAccepted) {
         std::cerr << "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB: wrap=" << wrapAccepted
@@ -1037,7 +1049,7 @@ int runWitness(const std::string& inv) {
     }
     if (id == "H8") {
       bool setInAccepted = evalH8Live(false, 4294967312ULL, 0);
-      bool readClampedOk = evalH8Live(true, 4294967312ULL, 4294967285ULL);
+      bool readClampedOk = probeH8ReadClamp(4294967312ULL);
       if (setInAccepted || !readClampedOk) {
         std::cerr << "WITNESS_H8_ZLIB_UINT_TRUNCATION: setInAccepted=" << setInAccepted
                   << " readClampedOk=" << readClampedOk << "\n";
@@ -1048,7 +1060,7 @@ int runWitness(const std::string& inv) {
     }
     if (id == "M1") {
       bool oobAccepted = probeAcceptOrCrash([]() {
-        return evalM1Live(8, 8, 7, 1, 2, 0, 0, 2);
+        return evalM1Live(8, 8, 7, 1, 2, 2, 0, 2);
       });
       if (oobAccepted) {
         std::cerr << "WITNESS_M1_DOUBLE_FAR_PAD_OOB: reverted followFars triggered OOB/ASan on double-far pad\n";

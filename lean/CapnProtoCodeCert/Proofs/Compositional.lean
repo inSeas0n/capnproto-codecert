@@ -137,7 +137,7 @@ def cpCampaignSlots : List SlotSummary :=
                                cpClauseOfBool (decide (cpWsFrameClean 2 true false false false true 16 1024 = some (16, false))) 110] },
     { slotId := 8, clauses := [cpClauseOfBool (cpZlibSetInputClean 65536) 111,
                                cpClauseOfBool (decide (cpZlibProducedClean 65536 1000 = some 64536)) 112] },
-    { slotId := 9, clauses := [cpClauseOfBool (cpFarLandingClean 16 16 4 1 2 0 2 4) 113] },
+    { slotId := 9, clauses := [cpClauseOfBool (cpFarLandingClean 16 16 4 1 2 2 2 4) 113] },
     { slotId := 10, clauses := [cpClauseOfBool (cpCheckTraverseClean 0 64 0 4 8388608) 114] } ]
 
 /-- Campaign-wide live-computed multi-clause summary soundness via `ConstellationCore.BugCert.allSlotsPass_sound`. -/

@@ -139,7 +139,7 @@ theorem cpSegTableClean_prefix_partition (arrayWords segCountRaw seg0Words seg1W
 /-- `M1` (`layout.c++:571-618` `WireHelpers::followFars`): Clean far & double-far landing-pad
     verification satisfies `FarLandingPadSpec`. -/
 theorem cpFarLandingClean_sound : FarLandingPadSpec cpFarLandingClean := by
-  intro seg1Words seg2Words padOff isDoubleFar padKind padIsDoubleFar targetOff objWords h
+  intro seg1Words seg2Words padOff isDoubleFar padKind targetSegId targetOff objWords h
   unfold cpFarLandingClean at h
   have halign : (targetOff * 8) % 8 = 0 := Nat.mul_mod_left targetOff 8
   cases hd0 : decide (isDoubleFar = 0)
@@ -151,21 +151,23 @@ theorem cpFarLandingClean_sound : FarLandingPadSpec cpFarLandingClean := by
       have hobj : targetOff + objWords ≤ seg2Words :=
         (sliceInBounds_sound targetOff objWords seg2Words (bool_and_right h)).2.2
       have h12 := bool_and_left h123
-      have hpad_df : padIsDoubleFar = 0 := of_decide_eq_true (bool_and_right h123)
+      have htseg : targetSegId = 2 := of_decide_eq_true (bool_and_right h123)
       have hpad2 : padOff + 2 ≤ seg1Words :=
         (sliceInBounds_sound padOff 2 seg1Words (bool_and_left h12)).2.2
       have hpk : padKind = 2 := of_decide_eq_true (bool_and_right h12)
       have his1 : isDoubleFar = 1 := of_decide_eq_true hd1
-      exact ⟨halign, Or.inr ⟨his1, hpad2, hpk, hpad_df, hobj⟩⟩
+      exact ⟨halign, Or.inr ⟨his1, hpad2, hpk, htseg, hobj⟩⟩
   · rw [hd0] at h
-    have h12 := bool_and_left h
+    have h123 := bool_and_left h
     have hobj : targetOff + objWords ≤ seg1Words :=
       (sliceInBounds_sound targetOff objWords seg1Words (bool_and_right h)).2.2
+    have h12 := bool_and_left h123
+    have hpk : padKind < 2 := of_decide_eq_true (bool_and_right h123)
+    have htseg : targetSegId = 1 := of_decide_eq_true (bool_and_left h12)
     have hpad1 : padOff + 1 ≤ seg1Words :=
-      (sliceInBounds_sound padOff 1 seg1Words (bool_and_left h12)).2.2
-    have hpk : padKind < 2 := of_decide_eq_true (bool_and_right h12)
+      (sliceInBounds_sound padOff 1 seg1Words (bool_and_right h12)).2.2
     have his0 : isDoubleFar = 0 := of_decide_eq_true hd0
-    exact ⟨halign, Or.inl ⟨his0, hpad1, hpk, hobj⟩⟩
+    exact ⟨halign, Or.inl ⟨his0, hpad1, hpk, htseg, hobj⟩⟩
 
 /-- `M1` corollary: 8-byte word alignment is preserved identically by `ConstellationCore.MemLayout.alignPad`. -/
 theorem cpWordOffset_alignPad_fixed (targetOff : Nat) :

@@ -3,18 +3,18 @@
   "repo_root": ".",
   "files_scanned": 55,
   "anti_goodhart_vendor_excluded": true,
-  "tier1_spec_loc": 104,
-  "tier2_model_loc": 693,
-  "verified_lean_loc": 2561,
-  "disjoint_proof_lean_loc": 1868,
-  "safe_host_loc": 2426,
-  "project_owned_loc": 5091,
+  "tier1_spec_loc": 105,
+  "tier2_model_loc": 695,
+  "verified_lean_loc": 2565,
+  "disjoint_proof_lean_loc": 1870,
+  "safe_host_loc": 2434,
+  "project_owned_loc": 5104,
   "vendored_canon_loc": 5169,
-  "full_repo_loc": 10260,
-  "tier1_ratio_pct": 2.0428,
-  "full_repo_ratio_pct": 1.0136,
-  "tier1_transitive_loc": 104,
-  "tier1_transitive_pct": 2.0428,
+  "full_repo_loc": 10273,
+  "tier1_ratio_pct": 2.0572,
+  "full_repo_ratio_pct": 1.0221,
+  "tier1_transitive_loc": 105,
+  "tier1_transitive_pct": 2.0572,
   "tier1_budget_pct": 5.0,
   "ffi_extern_c_count": 0,
   "lean_forbidden_hits": [],
@@ -26,7 +26,7 @@
       "path": "cpp_harness/golden_vectors_parity.cpp",
       "lang": "cpp",
       "stratum": "safe_host_cpp17",
-      "loc": 1049
+      "loc": 1059
     },
     {
       "path": "lean/CapnProtoCodeCert/BugInjection/All.lean",
@@ -242,7 +242,7 @@
       "path": "lean/CapnProtoCodeCert/Proofs/WireLayoutBounds.lean",
       "lang": "lean",
       "stratum": "disjoint_lean_proofs",
-      "loc": 221
+      "loc": 223
     },
     {
       "path": "lean/CapnProtoCodeCert/Spec/HttpFramingBounds.lean",
@@ -260,7 +260,7 @@
       "path": "lean/CapnProtoCodeCert/Spec/SecuritySpec.lean",
       "lang": "lean",
       "stratum": "tier1_security_spec",
-      "loc": 104
+      "loc": 105
     },
     {
       "path": "lean/CapnProtoCodeCert/Spec/VectorSchema.lean",
@@ -278,7 +278,7 @@
       "path": "lean/CapnProtoCodeCert/Spec/WireLayoutBounds.lean",
       "lang": "lean",
       "stratum": "tier2_model",
-      "loc": 105
+      "loc": 107
     },
     {
       "path": "lean/CapnProtoCodeCert.lean",
@@ -326,7 +326,7 @@
       "path": "scripts/run_cpp_witness.py",
       "lang": "python",
       "stratum": "safe_host_python",
-      "loc": 188
+      "loc": 186
     },
     {
       "path": "scripts/run_cve_reintro.py",

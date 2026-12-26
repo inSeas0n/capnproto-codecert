@@ -19,7 +19,7 @@ def CP_MAX_SEG_COUNT_RAW : Nat := 511
 
 /-- Clean `H1` (`CVE-2022-46149` `25d34c67` & `GHSA-4595-5542-72c5` `7b67df79`):
     Composite list-of-pointers validation (`layout.c++:2310-2375`, `layout.c++:1335`,
-    `layout.h:1198,1227`). Keeps `ptr` at element-0 base (`baseWord + 1`) in both
+    `layout.h:1200,1227`). Keeps `ptr` at element-0 base (`baseWord + 1`) in both
     `ListReader` and `ListBuilder`, applying `dataWords` once inside `getPointerElement(idx)`. -/
 def cpListPtrAccessClean (segWords baseWord wordCount elemCount dataWords ptrCount idx : Nat) : Option Nat :=
   let step := dataWords + ptrCount
@@ -69,34 +69,37 @@ def cpSegTableReverted (arrayWords segCountRaw seg0Words seg1Words travLimit : N
   decide (total32 ≤ travLimit)
 
 /-- Clean `M1` (`layout.c++:571-618` `WireHelpers::followFars` + `boundsCheck`):
-    Single-far (`isDoubleFar = 0`) validates 1-word landing pad, non-far pad kind (`< 2`),
-    and object bounds in `seg1Words`; double-far (`isDoubleFar = 1`) validates 2-word landing
-    pad, far single-hop first pad word (`padKind = 2 ∧ padIsDoubleFar = 0`), and object bounds
-    in `seg2Words`. All word offsets are 8-byte aligned (`alignPad`). -/
-def cpFarLandingClean (seg1Words seg2Words padOff isDoubleFar padKind padIsDoubleFar targetOff objWords : Nat) : Bool :=
+    Single-far (`isDoubleFar = 0`) validates valid landing segment (`targetSegId = 1`), 1-word
+    landing pad, non-far pad kind (`< 2`), and object bounds in `seg1Words`; double-far
+    (`isDoubleFar = 1`) validates 2-word landing pad in `seg1Words`, `pad->kind() == FAR`
+    (`padKind = 2`), valid target segment (`targetSegId = 2`), and object bounds in `seg2Words`.
+    Matches exact upstream `v1.6.1` `followFars` semantics (all word offsets 8-byte aligned). -/
+def cpFarLandingClean (seg1Words seg2Words padOff isDoubleFar padKind targetSegId targetOff objWords : Nat) : Bool :=
   if decide (isDoubleFar = 0) then
+    decide (targetSegId = 1) &&
     sliceInBounds padOff 1 seg1Words &&
     decide (padKind < 2) &&
     sliceInBounds targetOff objWords seg1Words
   else if decide (isDoubleFar = 1) then
     sliceInBounds padOff 2 seg1Words &&
     decide (padKind = 2) &&
-    decide (padIsDoubleFar = 0) &&
+    decide (targetSegId = 2) &&
     sliceInBounds targetOff objWords seg2Words
   else
     false
 
 /-- Mutant `M1`: weakens double-far landing-pad bounds check from `2` words to `1` word
     (`padOff + 1 ≤ seg1Words`), permitting `pad + 1` tag read past `seg1Words`. -/
-def cpFarLandingMutant (seg1Words seg2Words padOff isDoubleFar padKind padIsDoubleFar targetOff objWords : Nat) : Bool :=
+def cpFarLandingMutant (seg1Words seg2Words padOff isDoubleFar padKind targetSegId targetOff objWords : Nat) : Bool :=
   if decide (isDoubleFar = 0) then
+    decide (targetSegId = 1) &&
     sliceInBounds padOff 1 seg1Words &&
     decide (padKind < 2) &&
     sliceInBounds targetOff objWords seg1Words
   else if decide (isDoubleFar = 1) then
     sliceInBounds padOff 1 seg1Words &&
     decide (padKind = 2) &&
-    decide (padIsDoubleFar = 0) &&
+    decide (targetSegId = 2) &&
     sliceInBounds targetOff objWords seg2Words
   else
     false
