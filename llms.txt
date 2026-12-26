@@ -1,4 +1,5 @@
 # CapnProtoCodeCert — Pure-Init Lean 4.37.0 & C++17 ASan+UBSan Verification of capnproto/capnproto (v1.6.1)
+> DOI (`v1.0.0`): https://doi.org/10.5281/zenodo.25647688 | Concept: https://doi.org/10.5281/zenodo.25647687
 > Real-code verification & 10/10 BugInjection suite for capnproto/capnproto v1.6.1 (354f098fb7c927abedfcf5cc1b913bbe3abc28db, MIT), consuming verbatim ConstellationCore v1.8.0 (8/13 pillars: MemLayout, ByteSec, CryptoPrim, Protocol, WireJson, CertComb, PairwiseWitness, BugCert; 33 refs, PIN_VERIFIED).
 > Author: Jordan D. Endres (Independent Researcher, Madison, WI, ORCID 0009-0007-1081-324X, https://jordanendres.com). AI: Gemini 4 Neon (XHigh). Independent research; not affiliated with Cloudflare, Sandstorm, Cap'n Proto maintainers, Google LLC, or Google DeepMind.
 
