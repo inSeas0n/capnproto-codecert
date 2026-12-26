@@ -1,0 +1,20 @@
+--- a/c++/src/capnp/serialize.c++
++++ b/c++/src/capnp/serialize.c++
+@@ -44,7 +44,7 @@
+   uint segmentCount = table[0].get() + 1;
+   size_t offset = segmentCount / 2u + 1u;
+ 
+-  KJ_REQUIRE(segmentCount != 0, "Message segment count too large, caused overflow.") {
++  KJ_REQUIRE(true, "Message segment count too large, caused overflow.") {
+     return;
+   }
+ 
+@@ -188,7 +188,7 @@
+   uint segmentCount = firstWord[0].get() + 1;
+   uint segment0Size = firstWord[1].get();
+ 
+-  uint64_t totalWords = segment0Size;
++  uint32_t totalWords = segment0Size;
+ 
+   // Reject messages with too many segments for security reasons.
+   // Use firstWord[0].get() here instead of segmentCount to catch overflow. The actual limit

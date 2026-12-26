@@ -1,0 +1,11 @@
+--- a/c++/src/kj/compat/http.c++
++++ b/c++/src/kj/compat/http.c++
+@@ -1472,8 +1472,6 @@
+           KJ_FAIL_REQUIRE("invalid HTTP chunk size", text, text.asBytes()) { break; }
+           return value;
+         }
+-        KJ_REQUIRE(value <= (uint64_t(kj::maxValue) >> 4),
+-            "HTTP chunk size overflow", text, text.asBytes()) { break; }
+         value = value * 16 + digit;
+       }
+ 

@@ -1,0 +1,239 @@
+{
+  "schema_version": "capnproto-upstream-pin-v1",
+  "upstream_repo": "https://github.com/capnproto/capnproto",
+  "tag": "v1.6.1",
+  "version": "1.6.1",
+  "commit": "354f098fb7c927abedfcf5cc1b913bbe3abc28db",
+  "license": "MIT",
+  "checkout_path": "third_party/capnproto",
+  "lf_canonical": true,
+  "verified_core_sources": [
+    "c++/src/capnp/layout.c++",
+    "c++/src/capnp/layout.h",
+    "c++/src/capnp/arena.h",
+    "c++/src/capnp/serialize.c++",
+    "c++/src/capnp/schema-loader.c++",
+    "c++/src/kj/compat/http.c++",
+    "c++/src/kj/compat/gzip.c++"
+  ],
+  "file_sha256": {
+    "LICENSE": "9564998c8d7f270a61a8b89869a8d17a9d5e3783b64027788b5e339ec8479e10",
+    "RELEASE_VERSION": "6430a242e9486093ef6f71d9086d48f61ba102f0d2fb0f5b95334c6007a46db3",
+    "c++/src/capnp/any.c++": "8c135925946becfab259b8f223351fc708c53165800f17b15dd4d7359ac26ec8",
+    "c++/src/capnp/any.h": "10f1961bc01936cc2c10ca8d8e58d7ed18313bec5c36575c0e32063326d00efe",
+    "c++/src/capnp/arena.c++": "6bf210cd88f8401ce1a80ba9085796fed034266680941a5519bdce14e591e01c",
+    "c++/src/capnp/arena.h": "81eaab33497220b86fda873a626c0142d4efb485e90d8ec2dcf2ea5211028917",
+    "c++/src/capnp/dynamic.c++": "876803f2528e09bd01691e8003c18d8e110bf54fa44ca67a7c5415da8ceba1ae",
+    "c++/src/capnp/dynamic.h": "f85f4be68fd66314b662b417e6698b78376571531bc9a31de0428eb208437e64",
+    "c++/src/capnp/layout.c++": "1025e16c99ea7ffbc718eec4f2eabc1e7b96f1abcda714395c1c0206f4a8a0b9",
+    "c++/src/capnp/layout.h": "a5a0e7e3d95966790cbc8db010e4cbc107f782df2b004ad04adba966211e19dc",
+    "c++/src/capnp/list.c++": "b3fc55d5d8a06739c404f8d0e5b94390a9050327ec3015d137408534abdab8f8",
+    "c++/src/capnp/list.h": "defb1b47c3719b5be6f0f8b977e1f7c7df743aa726a4006a43fc8204102f994b",
+    "c++/src/capnp/message.c++": "2a7227790f037d68a5c73647b30e044f1359c6e016f99c33633846445315b2fd",
+    "c++/src/capnp/message.h": "e6b54cd95834400cc1e66e19a8ad3e7fece58444f4b76d627de838326a35a92a",
+    "c++/src/capnp/schema-loader.c++": "56339d0acaf94ae07bd4da7c4cf1c32dc0f21e2a8a5517a7a965d477be096002",
+    "c++/src/capnp/schema-loader.h": "4bcfc7a135944042d92a62631614e478fe2b54fa26e96d6150214ebf3fff0582",
+    "c++/src/capnp/schema.c++": "2ceec0a9b5121485a514fdb0aa2e51e26869458f8e9df6c3cf42261335428ac9",
+    "c++/src/capnp/schema.h": "34d8e97c9cbb4bec723d304017028b375d5196de1bfc8cccd1432977758ff8a2",
+    "c++/src/capnp/serialize.c++": "df00ffe970089c7837d973219df65a067ceb96151e4d540b8ce15931b180bf68",
+    "c++/src/capnp/serialize.h": "7298d6c77ef62a17c85639d401d784e38988da5ef180c24b2259fc699ee63f1b",
+    "c++/src/kj/async-io.c++": "03ee49f2de055aa2720bf62d9376e1fc3b017c363c0512b13e056d93f3540942",
+    "c++/src/kj/async.c++": "f576d45a47c8fa3ab08b5b8d484f18e04b748daa1308f7e3ba74b10578779472",
+    "c++/src/kj/compat/gzip.c++": "d41943d21fa81838ea9e1380d807fa15572c7e7c16a2db978f7311a9384aa555",
+    "c++/src/kj/compat/gzip.h": "570e17a9a4b4ccd0ead03ce99f6160b0873cc6cad81fde588d7d645ebc68a04e",
+    "c++/src/kj/compat/http.c++": "94ed3ad91c2743e0d8157e098d0990fb739fb0b9f02a6013ff9978e08cc62563",
+    "c++/src/kj/compat/http.h": "876b01d1b3f5265a07718e1a8c43a2e8aae8d7c00b31a02f0e8bca0fdd9cafba",
+    "c++/src/kj/compat/url.c++": "d9e673e28affb93eb4268ccc466096069831f226124a75e7b65f20e4cdfcf86d",
+    "c++/src/kj/compat/url.h": "f3083a330b6568899aa00693ebf5284ddcaa01a49f57a9fd3b7702064457abd4",
+    "c++/src/kj/exception.c++": "f5506d189cf09ecded3efacd71752520a0d36cf8b2e9e85c335bc9726f7f4ea2",
+    "c++/src/kj/io.c++": "2a4dc583df71c5ae8d27fb0af02f0e64ca21709f683e70b0bc7c123050e8ef8c",
+    "security-advisories/2022-11-30-0-pointer-list-bounds.md": "58c3a2bf36953d022e1c7e76dc1264d0cc310ddaa150469cea5ff5a45fa97d53",
+    "security-advisories/2026-03-12-0-segment-count-overflow.md": "9d6eb818a8775f55b1b05988d16d0497d3e06954913468fd6d427856fc7f796b",
+    "security-advisories/2026-03-12-1-http-size-validation.md": "9962baab05f447c117c8cd3e695de572ae58ab43e6b244e95b26cb8318b5501a",
+    "security-advisories/2026-07-09-capnproto-v1.5-rollup.md": "5a7a89d5a964a87b087dba1a9f6d1a1a0090c123eb0d62202c47032a2c139f5a",
+    "security-advisories/2026-12-08-capnproto-v1.6.0-rollup.md": "5bfbeac0a8dd89e4d63f34d54e6e0caae606ae1ef40405fac16865a89bc615e1",
+    "security-advisories/2026-12-09-capnproto-v1.6.1-rollup.md": "5876c8896d59cba8a3a312ee6593291b2964dc7e0599d2ff93536b58cd828994"
+  },
+  "files": [
+    {
+      "path": "LICENSE",
+      "sha256": "9564998c8d7f270a61a8b89869a8d17a9d5e3783b64027788b5e339ec8479e10",
+      "bytes": 1231
+    },
+    {
+      "path": "RELEASE_VERSION",
+      "sha256": "6430a242e9486093ef6f71d9086d48f61ba102f0d2fb0f5b95334c6007a46db3",
+      "bytes": 6
+    },
+    {
+      "path": "c++/src/capnp/any.c++",
+      "sha256": "8c135925946becfab259b8f223351fc708c53165800f17b15dd4d7359ac26ec8",
+      "bytes": 7880
+    },
+    {
+      "path": "c++/src/capnp/any.h",
+      "sha256": "10f1961bc01936cc2c10ca8d8e58d7ed18313bec5c36575c0e32063326d00efe",
+      "bytes": 36732
+    },
+    {
+      "path": "c++/src/capnp/arena.c++",
+      "sha256": "6bf210cd88f8401ce1a80ba9085796fed034266680941a5519bdce14e591e01c",
+      "bytes": 14452
+    },
+    {
+      "path": "c++/src/capnp/arena.h",
+      "sha256": "81eaab33497220b86fda873a626c0142d4efb485e90d8ec2dcf2ea5211028917",
+      "bytes": 20643
+    },
+    {
+      "path": "c++/src/capnp/dynamic.c++",
+      "sha256": "876803f2528e09bd01691e8003c18d8e110bf54fa44ca67a7c5415da8ceba1ae",
+      "bytes": 78204
+    },
+    {
+      "path": "c++/src/capnp/dynamic.h",
+      "sha256": "f85f4be68fd66314b662b417e6698b78376571531bc9a31de0428eb208437e64",
+      "bytes": 62194
+    },
+    {
+      "path": "c++/src/capnp/layout.c++",
+      "sha256": "1025e16c99ea7ffbc718eec4f2eabc1e7b96f1abcda714395c1c0206f4a8a0b9",
+      "bytes": 155459
+    },
+    {
+      "path": "c++/src/capnp/layout.h",
+      "sha256": "a5a0e7e3d95966790cbc8db010e4cbc107f782df2b004ad04adba966211e19dc",
+      "bytes": 52444
+    },
+    {
+      "path": "c++/src/capnp/list.c++",
+      "sha256": "b3fc55d5d8a06739c404f8d0e5b94390a9050327ec3015d137408534abdab8f8",
+      "bytes": 1249
+    },
+    {
+      "path": "c++/src/capnp/list.h",
+      "sha256": "defb1b47c3719b5be6f0f8b977e1f7c7df743aa726a4006a43fc8204102f994b",
+      "bytes": 21180
+    },
+    {
+      "path": "c++/src/capnp/message.c++",
+      "sha256": "2a7227790f037d68a5c73647b30e044f1359c6e016f99c33633846445315b2fd",
+      "bytes": 10892
+    },
+    {
+      "path": "c++/src/capnp/message.h",
+      "sha256": "e6b54cd95834400cc1e66e19a8ad3e7fece58444f4b76d627de838326a35a92a",
+      "bytes": 25718
+    },
+    {
+      "path": "c++/src/capnp/schema-loader.c++",
+      "sha256": "56339d0acaf94ae07bd4da7c4cf1c32dc0f21e2a8a5517a7a965d477be096002",
+      "bytes": 98269
+    },
+    {
+      "path": "c++/src/capnp/schema-loader.h",
+      "sha256": "4bcfc7a135944042d92a62631614e478fe2b54fa26e96d6150214ebf3fff0582",
+      "bytes": 9298
+    },
+    {
+      "path": "c++/src/capnp/schema.c++",
+      "sha256": "2ceec0a9b5121485a514fdb0aa2e51e26869458f8e9df6c3cf42261335428ac9",
+      "bytes": 33415
+    },
+    {
+      "path": "c++/src/capnp/schema.h",
+      "sha256": "34d8e97c9cbb4bec723d304017028b375d5196de1bfc8cccd1432977758ff8a2",
+      "bytes": 40006
+    },
+    {
+      "path": "c++/src/capnp/serialize.c++",
+      "sha256": "df00ffe970089c7837d973219df65a067ceb96151e4d540b8ce15931b180bf68",
+      "bytes": 11949
+    },
+    {
+      "path": "c++/src/capnp/serialize.h",
+      "sha256": "7298d6c77ef62a17c85639d401d784e38988da5ef180c24b2259fc699ee63f1b",
+      "bytes": 11551
+    },
+    {
+      "path": "c++/src/kj/async-io.c++",
+      "sha256": "03ee49f2de055aa2720bf62d9376e1fc3b017c363c0512b13e056d93f3540942",
+      "bytes": 115824
+    },
+    {
+      "path": "c++/src/kj/async.c++",
+      "sha256": "f576d45a47c8fa3ab08b5b8d484f18e04b748daa1308f7e3ba74b10578779472",
+      "bytes": 104064
+    },
+    {
+      "path": "c++/src/kj/compat/gzip.c++",
+      "sha256": "d41943d21fa81838ea9e1380d807fa15572c7e7c16a2db978f7311a9384aa555",
+      "bytes": 10176
+    },
+    {
+      "path": "c++/src/kj/compat/gzip.h",
+      "sha256": "570e17a9a4b4ccd0ead03ce99f6160b0873cc6cad81fde588d7d645ebc68a04e",
+      "bytes": 4381
+    },
+    {
+      "path": "c++/src/kj/compat/http.c++",
+      "sha256": "94ed3ad91c2743e0d8157e098d0990fb739fb0b9f02a6013ff9978e08cc62563",
+      "bytes": 304160
+    },
+    {
+      "path": "c++/src/kj/compat/http.h",
+      "sha256": "876b01d1b3f5265a07718e1a8c43a2e8aae8d7c00b31a02f0e8bca0fdd9cafba",
+      "bytes": 67064
+    },
+    {
+      "path": "c++/src/kj/compat/url.c++",
+      "sha256": "d9e673e28affb93eb4268ccc466096069831f226124a75e7b65f20e4cdfcf86d",
+      "bytes": 15895
+    },
+    {
+      "path": "c++/src/kj/compat/url.h",
+      "sha256": "f3083a330b6568899aa00693ebf5284ddcaa01a49f57a9fd3b7702064457abd4",
+      "bytes": 6098
+    },
+    {
+      "path": "c++/src/kj/exception.c++",
+      "sha256": "f5506d189cf09ecded3efacd71752520a0d36cf8b2e9e85c335bc9726f7f4ea2",
+      "bytes": 50338
+    },
+    {
+      "path": "c++/src/kj/io.c++",
+      "sha256": "2a4dc583df71c5ae8d27fb0af02f0e64ca21709f683e70b0bc7c123050e8ef8c",
+      "bytes": 16615
+    },
+    {
+      "path": "security-advisories/2022-11-30-0-pointer-list-bounds.md",
+      "sha256": "58c3a2bf36953d022e1c7e76dc1264d0cc310ddaa150469cea5ff5a45fa97d53",
+      "bytes": 4985
+    },
+    {
+      "path": "security-advisories/2026-03-12-0-segment-count-overflow.md",
+      "sha256": "9d6eb818a8775f55b1b05988d16d0497d3e06954913468fd6d427856fc7f796b",
+      "bytes": 2517
+    },
+    {
+      "path": "security-advisories/2026-03-12-1-http-size-validation.md",
+      "sha256": "9962baab05f447c117c8cd3e695de572ae58ab43e6b244e95b26cb8318b5501a",
+      "bytes": 3688
+    },
+    {
+      "path": "security-advisories/2026-07-09-capnproto-v1.5-rollup.md",
+      "sha256": "5a7a89d5a964a87b087dba1a9f6d1a1a0090c123eb0d62202c47032a2c139f5a",
+      "bytes": 18776
+    },
+    {
+      "path": "security-advisories/2026-12-08-capnproto-v1.6.0-rollup.md",
+      "sha256": "5bfbeac0a8dd89e4d63f34d54e6e0caae606ae1ef40405fac16865a89bc615e1",
+      "bytes": 10743
+    },
+    {
+      "path": "security-advisories/2026-12-09-capnproto-v1.6.1-rollup.md",
+      "sha256": "5876c8896d59cba8a3a312ee6593291b2964dc7e0599d2ff93536b58cd828994",
+      "bytes": 13722
+    }
+  ]
+}

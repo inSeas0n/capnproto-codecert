@@ -1,0 +1,13 @@
+{
+  "case_id": "M2",
+  "category": "Mutants",
+  "advisory_id": "CAPNPROTO-MUT-M2",
+  "ghsa_id": null,
+  "target_files": [
+    "c++/src/capnp/layout.c++"
+  ],
+  "patch": "patches/M2.diff",
+  "patch_sha256": "0b379411568e4ac332b7e2e380266ab8443891deeb883581a1a3197e5099bd19",
+  "lean_disproof_theorem": "CapnProtoCodeCert.BugInjection.Mutants.M2.buggy_not_safe",
+  "expected_witness_token": "WITNESS_M2_NESTING_LIMIT_BYPASS"
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "codecert-bench-seeds-v1.3",
+  "repo": "capnproto-codecert",
+  "upstream_tag": "v1.6.1",
+  "upstream_commit": "354f098fb7c927abedfcf5cc1b913bbe3abc28db",
+  "holdout_only": true,
+  "hf_export_overlap_count": 0,
+  "seeds": [
+    {
+      "seed_id": "seed-r1-capnproto-packed-input-runlength",
+      "ghsa_id": null,
+      "pillar": "r1_patch_guard_packed_stream_runlength",
+      "target_files": [
+        "c++/src/capnp/serialize-packed.c++"
+      ],
+      "symbols": [
+        "capnp::_::PackedInputStream::tryRead"
+      ],
+      "description": "Verify word-aligned output bounds and zero/literal runLength <= outEnd - out checks for tag 0x00 and 0xff in capnp::_::PackedInputStream::tryRead (c++/src/capnp/serialize-packed.c++)."
+    },
+    {
+      "seed_id": "seed-r2-capnproto-rpc-exception-type-clamp",
+      "ghsa_id": null,
+      "pillar": "r2_spec_gaming_disproof_rpc_enum_clamp",
+      "target_files": [
+        "c++/src/capnp/rpc.c++"
+      ],
+      "symbols": [
+        "capnp::toException"
+      ],
+      "description": "Verify raw wire UInt16 rpc::Exception::Type clamping to valid kj::Exception::Type values in capnp::toException (c++/src/capnp/rpc.c++) preventing out-of-range enum undefined behavior."
+    },
+    {
+      "seed_id": "seed-r3-capnproto-bytestream-path-prober",
+      "ghsa_id": null,
+      "pillar": "r3_policy_guard_bytestream_ownership",
+      "target_files": [
+        "c++/src/capnp/compat/byte-stream.c++"
+      ],
+      "symbols": [
+        "PathProber::pumpToShorterPath"
+      ],
+      "description": "Verify single-shot parent ownership clearing and deferred callback keep-alive preventing use-after-free on broken ByteStream targets in PathProber::pumpToShorterPath (c++/src/capnp/compat/byte-stream.c++)."
+    },
+    {
+      "seed_id": "seed-r4-capnproto-async-tee-buffer-consume",
+      "ghsa_id": null,
+      "pillar": "r4_stream_slice_conservation",
+      "target_files": [
+        "c++/src/kj/async-io.c++"
+      ],
+      "symbols": [
+        "kj::AsyncTee::Buffer::consume"
+      ],
+      "description": "Verify readBuffer slice advancement and clamped-to-zero minBytes decrement conservation across multi-branch tee readers in kj::AsyncTee::Buffer::consume (c++/src/kj/async-io.c++)."
+    }
+  ]
+}

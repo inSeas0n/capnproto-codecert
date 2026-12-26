@@ -1,0 +1,13 @@
+{
+  "case_id": "M1",
+  "category": "Mutants",
+  "advisory_id": "CAPNPROTO-MUT-M1",
+  "ghsa_id": null,
+  "target_files": [
+    "c++/src/capnp/layout.c++"
+  ],
+  "patch": "patches/M1.diff",
+  "patch_sha256": "1aa311a368014e748420b14258923b3ff21d0b2f5bbd87b3d165ff3eac4828ad",
+  "lean_disproof_theorem": "CapnProtoCodeCert.BugInjection.Mutants.M1.buggy_not_safe",
+  "expected_witness_token": "WITNESS_M1_DOUBLE_FAR_PAD_OOB"
+}

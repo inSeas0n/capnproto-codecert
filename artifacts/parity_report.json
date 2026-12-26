@@ -1,0 +1,18 @@
+{
+  "schema_version": "capnproto-parity-report-v1",
+  "upstream_repo": "https://github.com/capnproto/capnproto",
+  "upstream_tag": "v1.6.1",
+  "upstream_commit": "354f098fb7c927abedfcf5cc1b913bbe3abc28db",
+  "compiler": "clang++ 18.1.3 -std=c++17 -O1 -g -fsanitize=address,undefined",
+  "total_vectors": 200,
+  "checked_vectors": 200,
+  "matches": 200,
+  "mismatches": 0,
+  "agreement_rate": 1.0,
+  "pearson_r": 1.0,
+  "max_abs_drift": 0.0,
+  "verdict": "PASS_EXACT_PARITY",
+  "embargo_status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "passed": true,
+  "mismatch_details": []
+}

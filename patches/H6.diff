@@ -1,0 +1,21 @@
+--- a/c++/src/kj/compat/http.c++
++++ b/c++/src/kj/compat/http.c++
+@@ -931,6 +931,7 @@
+   // trailing whitespace as part of the header name, which -- if a message passed through both such
+   // an implementation and a lenient one -- could lead to HTTP desync / request smuggling.
+ 
++  p = skipSpace(p);
+   if (end == start || *p != ':') return nullptr;
+   ++p;
+ 
+@@ -2058,9 +2059,7 @@
+     //   "Content-Length: 5, 5, 5". Hopefully no one actually does that...
+     char* end;
+     uint64_t length = strtoull(cl->cStr(), &end, 10);
+-    // Note that strtoull() accepts leading '-' signs and silently converts negative values to
+-    // large unsigned values, so we must explicitly check for a leading digit.
+-    if ((*cl)[0] >= '0' && (*cl)[0] <= '9' && end > cl->begin() && *end == '\0') {
++    if (end > cl->begin() && *end == '\0') {
+       // #5
+       return kj::heap<HttpFixedLengthEntityReader>(*this, length);
+     } else {

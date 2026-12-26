@@ -1,0 +1,13 @@
+{
+  "case_id": "H7",
+  "category": "Historical",
+  "advisory_id": "GHSA-6gc6-qj5v-2x7h",
+  "ghsa_id": "GHSA-6gc6-qj5v-2x7h",
+  "target_files": [
+    "c++/src/kj/compat/http.c++"
+  ],
+  "patch": "patches/H7.diff",
+  "patch_sha256": "484ee9e60928c0361a439552a0d33bb7b099e46c49e6726b419b1673f757bee9",
+  "lean_disproof_theorem": "CapnProtoCodeCert.BugInjection.Historical.H7.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H7_WS_CONTROL_LEAK_OR_LIMIT_BYPASS"
+}

@@ -1,0 +1,50 @@
+--- a/c++/src/kj/compat/gzip.c++
++++ b/c++/src/kj/compat/gzip.c++
+@@ -55,7 +55,6 @@
+ }
+ 
+ void GzipOutputContext::setInput(const void* in, size_t size) {
+-  KJ_REQUIRE(size <= MAX_ZLIB_CHUNK, "gzip write size exceeds zlib's input limit", size);
+   ctx.next_in = const_cast<byte*>(reinterpret_cast<const byte*>(in));
+   ctx.avail_in = static_cast<uInt>(size);
+ }
+@@ -123,9 +122,8 @@
+     }
+   }
+ 
+-  size_t zlibMaxBytes = kj::min(maxBytes, _::MAX_ZLIB_CHUNK);
+   ctx.next_out = out;
+-  ctx.avail_out = static_cast<uInt>(zlibMaxBytes);
++  ctx.avail_out = static_cast<uInt>(maxBytes);
+ 
+   auto inflateResult = inflate(&ctx, Z_NO_FLUSH);
+   atValidEndpoint = inflateResult == Z_STREAM_END;
+@@ -135,7 +133,7 @@
+       KJ_ASSERT(inflateReset(&ctx) == Z_OK);
+     }
+ 
+-    size_t n = zlibMaxBytes - ctx.avail_out;
++    size_t n = maxBytes - ctx.avail_out;
+     if (n >= minBytes) {
+       return n + alreadyRead;
+     } else {
+@@ -220,9 +218,8 @@
+     });
+   }
+ 
+-  size_t zlibMaxBytes = kj::min(maxBytes, _::MAX_ZLIB_CHUNK);
+   ctx.next_out = out;
+-  ctx.avail_out = static_cast<uInt>(zlibMaxBytes);
++  ctx.avail_out = static_cast<uInt>(maxBytes);
+ 
+   auto inflateResult = inflate(&ctx, Z_NO_FLUSH);
+   atValidEndpoint = inflateResult == Z_STREAM_END;
+@@ -232,7 +229,7 @@
+       KJ_ASSERT(inflateReset(&ctx) == Z_OK);
+     }
+ 
+-    size_t n = zlibMaxBytes - ctx.avail_out;
++    size_t n = maxBytes - ctx.avail_out;
+     if (n >= minBytes) {
+       return n + alreadyRead;
+     } else {

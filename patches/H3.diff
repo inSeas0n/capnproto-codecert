@@ -1,0 +1,39 @@
+--- a/c++/src/capnp/schema-loader.c++
++++ b/c++/src/capnp/schema-loader.c++
+@@ -2220,21 +2220,8 @@
+   // A group's scope is always some other struct, never nothing and never itself.
+   if (parentId == 0 || groupId == parentId) return false;
+ 
+-  // If a struct is already recorded as referencing this group, it must be this one.
+-  KJ_IF_MAYBE(recordedParentId, groupScopes.find(groupId)) {
+-    if (parentId != *recordedParentId) return false;
+-  }
+-
+-  // A node already loaded under this id must be a struct. If it is fully loaded, rather than a
+-  // lazy placeholder whose real definition is still to come, it must already be a group scoped to
+-  // this struct.
+-  KJ_IF_MAYBE(schema, schemas.find(groupId)) {
+-    auto node = readMessageUnchecked<schema::Node>((*schema)->encodedNode);
+-    if (!node.isStruct()) return false;
+-    if ((*schema)->lazyInitializer == nullptr) {
+-      return node.getStruct().getIsGroup() && node.getScopeId() == parentId;
+-    }
+-  }
++  // Reverted 3fb511f2: trust self-declared group scopeId without parent check.
++  (void)groupId; (void)parentId;
+ 
+   return true;
+ }
+@@ -2319,11 +2306,7 @@
+     // here walks the real nesting. This runs only on the branch where the node actually grew:
+     // struct sizes are monotonically non-decreasing and bounded, so even a maliciously constructed
+     // scope cycle can trigger only finitely many increases before the sizes converge.
+-    if (structNode.getIsGroup()) {
+-      requireStructSize(node.getScopeId(),
+-          kj::max(structNode.getDataWordCount(), dataWordCount),
+-          kj::max(structNode.getPointerCount(), pointerCount));
+-    }
++    // Reverted 3fb511f2: omit recursive size propagation up nested group scope chain.
+   }
+ }
+ 

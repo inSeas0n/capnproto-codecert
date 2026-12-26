@@ -1,0 +1,51 @@
+cff-version: 1.2.0
+message: "If you use CapnProtoCodeCert or its BugInjection disproof and live C++17 ASan+UBSan parity suite, please cite it as below."
+type: software
+title: "CapnProtoCodeCert: Pure-Init Lean 4.37.0 & C++17 ASan+UBSan Real-Code Formal Verification Suite for capnproto/capnproto (v1.6.1)"
+version: "1.0.0"
+date-released: "2026-12-26"
+license:
+  - "MIT"
+  - "CC0-1.0"
+  - "CC-BY-4.0"
+repository-code: "https://github.com/inSeas0n/capnproto-codecert"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - "capnproto"
+  - "kj-http"
+  - "websocket"
+  - "C++17"
+  - "ASan"
+  - "UBSan"
+  - "zero-copy serialization"
+  - "Lean 4"
+  - "formal verification"
+  - "bug injection"
+  - "ConstellationCore"
+  - "Palomar"
+abstract: >-
+  Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry, 0 native_decide) real-code formal verification
+  and non-vacuity BugInjection disproof campaign targeting capnproto/capnproto tag v1.6.1
+  (commit 354f098fb7c927abedfcf5cc1b913bbe3abc28db, MIT) across eight already-patched wire,
+  SchemaLoader, KJ-HTTP, WebSocket, and KJ-Gzip bug classes (H1-H8: CVE-2022-46149,
+  CVE-2023-48230, CVE-2026-32239, CVE-2026-32240, GHSA-q823-6r32-vvqx, GHSA-4595-5542-72c5,
+  GHSA-6gc6-qj5v-2x7h) plus two structural mutants (M1 double-far landing-pad bounds, M2
+  nestingLimit = 64 and ReadLimiter traversal budget). Consumes verbatim vendored
+  ConstellationCore v1.8.0 across 8/13 core pillars (MemLayout, ByteSec, CryptoPrim, Protocol,
+  WireJson, CertComb, PairwiseWitness, BugCert; 33 canon refs, PIN_VERIFIED), proving 120
+  audited project-owned public theorems (104 zero-axiom [], 16 [propext], 0 Classical.choice,
+  0 Quot.sound) plus 368 vendored canon theorems (488 public theorems total), 25 anonymous
+  Challenge.lean restatements with 56 #guard_msgs axiom pins (41 [], 15 [propext]), 10/10
+  lowercase failing negative controls, 200/200 live 45-TU C++17 ASan+UBSan parity vectors
+  (100 accept + 100 reject, r = 1.0, max_abs_drift = 0.0, PASS_EXACT_PARITY, 0 extern "C"),
+  10/10 isolated TempDir CVE-reintroduction kills (live_repo_unchanged = true), and an
+  Anti-Goodhart Dual-TCB Tier-1 boundary of 2.0428% (104 / 5,091 project-owned LOC; 1.0136%
+  across 10,260 full-repo LOC including 5,169 code LOC vendored canon; 0-LOC delta vs rc
+  trust-audit boundary). Independent personal research by Jordan D. Endres with AI assistance
+  from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by Cloudflare,
+  Sandstorm Development Group, the Cap'n Proto maintainers, Google LLC, or Google DeepMind.

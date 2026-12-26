@@ -1,0 +1,13 @@
+/third_party/
+/lean/.lake/
+/build/
+/__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+*.o
+*.a
+*.exe
+*.out

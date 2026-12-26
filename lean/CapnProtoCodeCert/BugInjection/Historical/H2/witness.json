@@ -1,0 +1,13 @@
+{
+  "case_id": "H2",
+  "category": "Historical",
+  "advisory_id": "GHSA-q823-6r32-vvqx",
+  "ghsa_id": "GHSA-q823-6r32-vvqx",
+  "target_files": [
+    "c++/src/capnp/serialize.c++"
+  ],
+  "patch": "patches/H2.diff",
+  "patch_sha256": "ac24bee38b38af609bf0b22fa4641a14b525883161bacbb87e28edb6b3410e17",
+  "lean_disproof_theorem": "CapnProtoCodeCert.BugInjection.Historical.H2.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H2_SEGMENT_TABLE_OVERFLOW"
+}

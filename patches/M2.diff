@@ -1,0 +1,11 @@
+--- a/c++/src/capnp/layout.c++
++++ b/c++/src/capnp/layout.c++
+@@ -2183,7 +2183,7 @@
+       defaultValue = nullptr;  // If the default value is itself invalid, don't use it again.
+     }
+ 
+-    KJ_REQUIRE(nestingLimit > 0,
++    KJ_REQUIRE(nestingLimit >= -1000,
+                "Message is too deeply-nested or contains cycles.  See capnp::ReaderOptions.") {
+       goto useDefault;
+     }

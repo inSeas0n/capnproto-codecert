@@ -1,0 +1,28 @@
+--- a/c++/src/capnp/layout.c++
++++ b/c++/src/capnp/layout.c++
+@@ -1335,8 +1335,8 @@
+                      "Schema mismatch: Existing list value is incompatible with expected type.") {
+             goto useDefault;
+           }
+-          // Note that we leave `ptr` pointing at the start of the first element, as
+-          // readListPointer() does. ListBuilder::getPointerElement() skips over the data section.
++          // Adjust the pointer to point at the reference segment.
++          ptr += dataSize;
+           break;
+ 
+         case ElementSize::INLINE_COMPOSITE:
+--- a/c++/src/capnp/layout.h
++++ b/c++/src/capnp/layout.h
+@@ -1198,11 +1198,7 @@
+ inline void ListBuilder::setDataElement<Void>(ElementCount index, Void value) {}
+ 
+ inline PointerBuilder ListBuilder::getPointerElement(ElementCount index) {
+-  // If the list elements have data sections we need to skip those. This must match
+-  // ListReader::getPointerElement(), since asReader() passes `ptr` and `structDataSize` through
+-  // unchanged.
+-  auto offset = structDataSize / BITS_PER_BYTE;
+-  return PointerBuilder(segment, capTable, reinterpret_cast<WirePointer*>(ptr + offset +
++  return PointerBuilder(segment, capTable, reinterpret_cast<WirePointer*>(ptr +
+       upgradeBound<uint64_t>(index) * step / BITS_PER_BYTE));
+ }
+ 

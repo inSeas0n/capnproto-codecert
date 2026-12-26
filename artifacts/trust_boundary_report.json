@@ -1,0 +1,434 @@
+{
+  "schema_version": "capnproto-trust-boundary-v1",
+  "repo_root": ".",
+  "files_scanned": 55,
+  "anti_goodhart_vendor_excluded": true,
+  "tier1_spec_loc": 104,
+  "tier2_model_loc": 693,
+  "verified_lean_loc": 2561,
+  "disjoint_proof_lean_loc": 1868,
+  "safe_host_loc": 2426,
+  "project_owned_loc": 5091,
+  "vendored_canon_loc": 5169,
+  "full_repo_loc": 10260,
+  "tier1_ratio_pct": 2.0428,
+  "full_repo_ratio_pct": 1.0136,
+  "tier1_transitive_loc": 104,
+  "tier1_transitive_pct": 2.0428,
+  "tier1_budget_pct": 5.0,
+  "ffi_extern_c_count": 0,
+  "lean_forbidden_hits": [],
+  "cpp_extern_c_hits": [],
+  "py_forbidden_hits": [],
+  "passed": true,
+  "per_file": [
+    {
+      "path": "cpp_harness/golden_vectors_parity.cpp",
+      "lang": "cpp",
+      "stratum": "safe_host_cpp17",
+      "loc": 1049
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/All.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 41
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H1/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 25
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H1/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 25
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H1/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 10
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H2/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 28
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H2/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 25
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H2/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 9
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H3/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 29
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H3/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 29
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H3/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 16
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H4/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 28
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H4/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 25
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H4/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 14
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H5/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 25
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H5/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 18
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H5/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 5
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H6/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 27
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H6/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 20
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H6/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 6
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H7/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 32
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H7/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 25
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H7/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 8
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H8/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 27
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H8/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 20
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Historical/H8/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 5
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Mutants/M1/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 26
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Mutants/M1/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 21
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Mutants/M1/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 11
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Mutants/M2/Disproof.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 23
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Mutants/M2/NonVacuity.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 33
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/BugInjection/Mutants/M2/Witness.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 5
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Proofs/Compositional.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 112
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Proofs/HttpFramingBounds.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 156
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Proofs/SchemaLoaderBounds.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 88
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Proofs/WebSocketZlibBounds.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 173
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Proofs/WireLayoutBounds.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 221
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Spec/HttpFramingBounds.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 70
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Spec/SchemaLoaderBounds.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 46
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Spec/SecuritySpec.lean",
+      "lang": "lean",
+      "stratum": "tier1_security_spec",
+      "loc": 104
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Spec/VectorSchema.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 397
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Spec/WebSocketZlibBounds.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 75
+    },
+    {
+      "path": "lean/CapnProtoCodeCert/Spec/WireLayoutBounds.lean",
+      "lang": "lean",
+      "stratum": "tier2_model",
+      "loc": 105
+    },
+    {
+      "path": "lean/CapnProtoCodeCert.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 13
+    },
+    {
+      "path": "lean/Challenge.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 175
+    },
+    {
+      "path": "lean/EmitGoldenVectors.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 48
+    },
+    {
+      "path": "lean/Vendor/ConstellationCoreSingle.lean",
+      "lang": "lean",
+      "stratum": "vendored_canon",
+      "loc": 5169
+    },
+    {
+      "path": "lean/VerifyAxioms.lean",
+      "lang": "lean",
+      "stratum": "disjoint_lean_proofs",
+      "loc": 241
+    },
+    {
+      "path": "scripts/audit_live_capnproto.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 86
+    },
+    {
+      "path": "scripts/build_comparator.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 76
+    },
+    {
+      "path": "scripts/run_cpp_witness.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 188
+    },
+    {
+      "path": "scripts/run_cve_reintro.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 147
+    },
+    {
+      "path": "scripts/trust_audit.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 419
+    },
+    {
+      "path": "scripts/verify_all.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 149
+    },
+    {
+      "path": "tests/test_capnproto_codecert.py",
+      "lang": "python",
+      "stratum": "safe_host_python",
+      "loc": 312
+    }
+  ],
+  "self_test": {
+    "schema_version": "capnproto-trust-audit-selftest-v1",
+    "total": 14,
+    "passed_count": 14,
+    "passed": true,
+    "checks": [
+      {
+        "name": "anti_goodhart_vendor_excluded",
+        "ok": true,
+        "detail": "owned=20.0% full=3.3333%"
+      },
+      {
+        "name": "reject_zero_tier1_loc",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject_silent_pass_mirage_rc0",
+        "ok": true,
+        "detail": "FAIL_SILENT_PASS_MIRAGE"
+      },
+      {
+        "name": "reject_compile_error_spoofing_witness",
+        "ok": true,
+        "detail": "FAIL_COMPILE_ERROR_NOT_WITNESS"
+      },
+      {
+        "name": "accept_real_witness_failure",
+        "ok": true,
+        "detail": "PASS_BUG_CAUGHT"
+      },
+      {
+        "name": "reject_cpp_comment_string_literal_mask",
+        "ok": true,
+        "detail": "const char* p = \"  \"; extern \" \" void backdoor();"
+      },
+      {
+        "name": "reject_cpp_char_quote_mask",
+        "ok": true,
+        "detail": "char q = ' '; extern \" \" int hook();"
+      },
+      {
+        "name": "reject_cpp_raw_string_mask",
+        "ok": true,
+        "detail": "const char* r = \"       \"; extern \" \" int raw_hook();"
+      },
+      {
+        "name": "reject_lean_sorry_after_dash_string_literal",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject_lean_char_quote_and_primed_ident",
+        "ok": true,
+        "detail": ""
+      },
+      {
+        "name": "reject_python_eval_after_string_literal",
+        "ok": true,
+        "detail": "['L2:eval()']"
+      },
+      {
+        "name": "reject_lean_axiom_in_tier1_security_spec",
+        "ok": true,
+        "detail": "['lean/CapnProtoCodeCert/Spec/SecuritySpec.lean:L1:axiom']"
+      },
+      {
+        "name": "reject_cpp_multiline_extern_c",
+        "ok": true,
+        "detail": "extern   \" \" void sneaky();"
+      },
+      {
+        "name": "reject_cpp_hex_digit_separator_mask",
+        "ok": true,
+        "detail": "unsigned x = 0xAB'CD; extern \" \" void hex_hook();"
+      }
+    ]
+  }
+}

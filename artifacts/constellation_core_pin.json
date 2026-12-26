@@ -1,0 +1,26 @@
+{
+  "schema_version": "constellation-core-pin-v1",
+  "source_repo": "https://github.com/inSeas0n/constellation-core",
+  "source_doi": "https://doi.org/10.5281/zenodo.25642332",
+  "doi": "10.5281/zenodo.25642332",
+  "concept_doi": "10.5281/zenodo.25448872",
+  "version": "1.8.0",
+  "commit": "7b8061c59080f0f9c4462c2e8bae4921bff12d76",
+  "source_commit": "7b8061c59080f0f9c4462c2e8bae4921bff12d76",
+  "vendored_path": "lean/Vendor/ConstellationCoreSingle.lean",
+  "sha256": "6c03d106dc17f9a59e4173aea73acaeedc53fd0a3c4b6d0042de9156b7b7d0b9",
+  "bytes": 285720,
+  "raw_lines": 6392,
+  "excluded_from_tier1_denominator": true,
+  "pillars_consumed": [
+    "MemLayout",
+    "ByteSec",
+    "CryptoPrim",
+    "Protocol",
+    "WireJson",
+    "CertComb",
+    "PairwiseWitness",
+    "BugCert"
+  ],
+  "license": "MIT"
+}

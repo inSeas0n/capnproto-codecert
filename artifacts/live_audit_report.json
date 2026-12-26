@@ -1,0 +1,22 @@
+{
+  "schema_version": "capnproto-live-audit-v1",
+  "repo_root": ".",
+  "upstream_repo": "https://github.com/capnproto/capnproto",
+  "upstream_tag": "v1.6.1",
+  "upstream_commit": "354f098fb7c927abedfcf5cc1b913bbe3abc28db",
+  "checkout_present": true,
+  "commit_matches": true,
+  "pinned_files_checked": 36,
+  "checks_passed": 37,
+  "checks_total": 37,
+  "pin_mismatches": [],
+  "pin_verified": true,
+  "ghsa_patched_verified": true,
+  "parity_report_ok": true,
+  "unpatched_defects_found": 0,
+  "auto_embargo_latched": false,
+  "zero_day_embargo_triggered": false,
+  "status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "embargo_status": "CLEAR_PUBLIC_PATCHED_UPSTREAM",
+  "ok": true
+}

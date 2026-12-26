@@ -1,0 +1,11 @@
+--- a/c++/src/capnp/layout.c++
++++ b/c++/src/capnp/layout.c++
+@@ -583,7 +583,7 @@
+ 
+       // Find the landing pad and check that it is within bounds.
+       const word* ptr = ref->farTarget(segment);
+-      auto padWords = (ONE + bounded(ref->isDoubleFar())) * POINTER_SIZE_IN_WORDS;
++      auto padWords = ONE * POINTER_SIZE_IN_WORDS;
+       KJ_REQUIRE(boundsCheck(segment, ptr, padWords),
+                  "Message contains out-of-bounds far pointer. "
+                  OUT_OF_BOUNDS_ERROR_DETAIL) {

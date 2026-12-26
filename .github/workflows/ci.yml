@@ -1,0 +1,63 @@
+name: CapnProtoCodeCert CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      CUDA_VISIBLE_DEVICES: "-1"
+      HIPPO_TELEMETRY: "0"
+      CONNECTOME_DISABLE_LEDGER: "1"
+      ELAN_NO_UPDATE: "1"
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang++ 18, zlib1g-dev, and Python 3.12
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-18 zlib1g-dev
+          sudo update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-18 100
+
+      - name: Install elan & Lean 4.37.0
+        run: |
+          set -euo pipefail
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.37.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Shallow-clone pinned capnproto/capnproto v1.6.1 read-only
+        run: |
+          git clone --depth 1 --branch v1.6.1 https://github.com/capnproto/capnproto.git third_party/capnproto
+          test "$(git -C third_party/capnproto rev-parse HEAD)" = "354f098fb7c927abedfcf5cc1b913bbe3abc28db"
+
+      - name: Build Pure-Init Lean 4.37.0, check 10/10 neg controls, and verify golden vector emission
+        run: |
+          cd lean
+          lake build
+          lake env lean -D warningAsError=true -D warn.sorry=true Challenge.lean
+          lake env lean -D warningAsError=true -D warn.sorry=true VerifyAxioms.lean
+          for f in neg/neg_*.lean; do
+            if lake env lean -D warningAsError=true -D warn.sorry=true "$f" > /tmp/neg.log 2>&1; then
+              echo "ERROR: negative control $f unexpectedly passed"
+              exit 1
+            fi
+            grep -q "proved that the proposition" /tmp/neg.log
+            grep -q "is false" /tmp/neg.log
+          done
+          ./.lake/build/bin/emit_golden_vectors --stdout | diff -u ../artifacts/golden_vectors.json -
+
+      - name: Run deterministic verifier, isolated CVE-reintro, and pytest
+        run: |
+          python3 -m pip install --upgrade pytest ruff ty
+          python3 scripts/verify_all.py --strict
+          python3 scripts/run_cve_reintro.py --pretty
+          ruff check scripts/ tests/
+          ty check scripts/
+          pytest tests/ -v -p no:cacheprovider
+          sha256sum -c SHA256SUMS.txt

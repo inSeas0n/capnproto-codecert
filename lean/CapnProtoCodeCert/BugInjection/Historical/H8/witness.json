@@ -1,0 +1,13 @@
+{
+  "case_id": "H8",
+  "category": "Historical",
+  "advisory_id": "GHSA-6gc6-qj5v-2x7h",
+  "ghsa_id": "GHSA-6gc6-qj5v-2x7h",
+  "target_files": [
+    "c++/src/kj/compat/gzip.c++"
+  ],
+  "patch": "patches/H8.diff",
+  "patch_sha256": "77cba482c6b53f7fb45305e5404128e1f2f36ec9d773dee3ab327f613be230b0",
+  "lean_disproof_theorem": "CapnProtoCodeCert.BugInjection.Historical.H8.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H8_ZLIB_UINT_TRUNCATION"
+}

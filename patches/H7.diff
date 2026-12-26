@@ -1,0 +1,43 @@
+--- a/c++/src/kj/compat/http.c++
++++ b/c++/src/kj/compat/http.c++
+@@ -2616,29 +2616,14 @@
+         1002, "Received frame had RSV bits 2 or 3 set",
+       });
+     }
+-    // RFC 7692 section 6: RSV1 (Per-Message Compressed bit) MUST only appear on the first
+-    // frame of a data message. Reject it on control frames and continuation frames to prevent
+-    // over-allocating the payload buffer without initializing the trailing bytes.
+-    if (recvHeader.isCompressed() &&
+-        (recvHeader.getOpcode() >= OPCODE_FIRST_CONTROL ||
+-         recvHeader.getOpcode() == OPCODE_CONTINUATION)) {
+-      return errorHandler.handleWebSocketProtocolError({
+-        1002, "Received frame had RSV1 set on a control or continuation frame",
+-      });
+-    }
++    // Reverted d4a7e272: omit RSV1 rejection on control and continuation frames.
+ 
+     recvData = recvData.slice(headerSize, recvData.size());
+ 
+     size_t payloadLen = recvHeader.getPayloadLen();
+     auto opcode = recvHeader.getOpcode();
+     bool isData = opcode < OPCODE_FIRST_CONTROL;
+-    if (!isData) {
+-      if (payloadLen > 125) {
+-        return errorHandler.handleWebSocketProtocolError({
+-          1002, "Received control frame with payload larger than 125 bytes"
+-        });
+-      }
+-    }
++    // Reverted 15b29e96: omit RFC 6455 125-byte control-frame payload limit.
+     if (payloadLen > maxSize) {
+       return errorHandler.handleWebSocketProtocolError({
+         1009, kj::str("Message is too large: ", payloadLen, " > ", maxSize)
+@@ -2669,7 +2654,7 @@
+     kj::Maybe<size_t> originalMaxSize; // maxSize from first `receive()` call
+     if (isFin) {
+       size_t amountToAllocate;
+-      if (isData && (recvHeader.isCompressed() || fragmentCompressed)) {
++      if (recvHeader.isCompressed() || fragmentCompressed) {
+         // Add 4 since we append 0x00 0x00 0xFF 0xFF to the tail of the payload.
+         // See: https://datatracker.ietf.org/doc/html/rfc7692#section-7.2.2
+         amountToAllocate = payloadLen + 4;

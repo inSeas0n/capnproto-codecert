@@ -1,0 +1,189 @@
+{
+  "schema": "connectome.trust_audit.cve_reintro.v1",
+  "ok": true,
+  "passed": true,
+  "verdict": "PASS_ALL_BUGS_CAUGHT",
+  "repo_root": "capnproto-codecert",
+  "total_cases": 10,
+  "passed_cases": 10,
+  "failed_cases": 0,
+  "live_repo_unchanged": true,
+  "cases": [
+    {
+      "case_id": "H1",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 28.87,
+      "matched_tokens": [
+        "WITNESS_H1_LIST_BUILDER_OFFSET_OOB",
+        "WITNESS_H1_LIST_BUILDER_OFFSET_OOB"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H1_LIST_BUILDER_OFFSET_OOB', 'WITNESS_H1_LIST_BUILDER_OFFSET_OOB']",
+      "stdout_tail": "WITNESS_H1_LIST_BUILDER_OFFSET_OOB: ListBuilder::asReader() double-shifted pointer element",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H2",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 17.484,
+      "matched_tokens": [
+        "WITNESS_H2_SEGMENT_TABLE_OVERFLOW",
+        "WITNESS_H2_SEGMENT_TABLE_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H2_SEGMENT_TABLE_OVERFLOW', 'WITNESS_H2_SEGMENT_TABLE_OVERFLOW']",
+      "stdout_tail": "e after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==866==ABORTING\nWITNESS_H2_SEGMENT_TABLE_OVERFLOW: reverted serialize.c++ triggered overflow/ASan (c1=1, c2=1)",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H3",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 13.63,
+      "matched_tokens": [
+        "WITNESS_H3_SCHEMA_GROUP_SCOPE_BYPASS",
+        "WITNESS_H3_SCHEMA_GROUP_SCOPE_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H3_SCHEMA_GROUP_SCOPE_BYPASS', 'WITNESS_H3_SCHEMA_GROUP_SCOPE_BYPASS']",
+      "stdout_tail": "WITNESS_H3_SCHEMA_GROUP_SCOPE_BYPASS: hijack=1 rootFinalData=1",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H4",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 16.064,
+      "matched_tokens": [
+        "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB",
+        "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB', 'WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB']",
+      "stdout_tail": "WITNESS_H4_SCHEMA_OFFSET_OR_DISCRIMINANT_OOB: wrap=1 oob=0",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H5",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 14.977,
+      "matched_tokens": [
+        "WITNESS_H5_HTTP_CHUNK_OVERFLOW",
+        "WITNESS_H5_HTTP_CHUNK_OVERFLOW"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H5_HTTP_CHUNK_OVERFLOW', 'WITNESS_H5_HTTP_CHUNK_OVERFLOW']",
+      "stdout_tail": "WITNESS_H5_HTTP_CHUNK_OVERFLOW: accepted 2^64 hex chunk size",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H6",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 8.77,
+      "matched_tokens": [
+        "WITNESS_H6_HTTP_NEGATIVE_CL_OR_HEADER_SMUGGLE",
+        "WITNESS_H6_HTTP_NEGATIVE_CL_OR_HEADER_SMUGGLE"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H6_HTTP_NEGATIVE_CL_OR_HEADER_SMUGGLE', 'WITNESS_H6_HTTP_NEGATIVE_CL_OR_HEADER_SMUGGLE']",
+      "stdout_tail": "WITNESS_H6_HTTP_NEGATIVE_CL_OR_HEADER_SMUGGLE: clBad=1 hdrBad=1",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H7",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 7.696,
+      "matched_tokens": [
+        "WITNESS_H7_WS_CONTROL_LEAK_OR_LIMIT_BYPASS",
+        "WITNESS_H7_WS_CONTROL_LEAK_OR_LIMIT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H7_WS_CONTROL_LEAK_OR_LIMIT_BYPASS', 'WITNESS_H7_WS_CONTROL_LEAK_OR_LIMIT_BYPASS']",
+      "stdout_tail": "WITNESS_H7_WS_CONTROL_LEAK_OR_LIMIT_BYPASS: pingExact=0 oversized=1 rsv1Ctrl=1",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "H8",
+      "category": "Historical",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.898,
+      "matched_tokens": [
+        "WITNESS_H8_ZLIB_UINT_TRUNCATION",
+        "WITNESS_H8_ZLIB_UINT_TRUNCATION"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_H8_ZLIB_UINT_TRUNCATION', 'WITNESS_H8_ZLIB_UINT_TRUNCATION']",
+      "stdout_tail": "WITNESS_H8_ZLIB_UINT_TRUNCATION: setInAccepted=1 readClampedOk=0",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M1",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 7.026,
+      "matched_tokens": [
+        "WITNESS_M1_DOUBLE_FAR_PAD_OOB",
+        "WITNESS_M1_DOUBLE_FAR_PAD_OOB"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M1_DOUBLE_FAR_PAD_OOB', 'WITNESS_M1_DOUBLE_FAR_PAD_OOB']",
+      "stdout_tail": "ack use after scope:   f8\n  Global redzone:          f9\n  Global init order:       f6\n  Poisoned by user:        f7\n  Container overflow:      fc\n  Array cookie:            ac\n  Intra object redzone:    bb\n  ASan internal:           fe\n  Left alloca redzone:     ca\n  Right alloca redzone:    cb\n==1299==ABORTING\nWITNESS_M1_DOUBLE_FAR_PAD_OOB: reverted followFars triggered OOB/ASan on double-far pad",
+      "stderr_tail": ""
+    },
+    {
+      "case_id": "M2",
+      "category": "Mutants",
+      "mode": "fail_detect",
+      "passed": true,
+      "verdict": "PASS_BUG_CAUGHT",
+      "exit_code": 1,
+      "duration_sec": 6.555,
+      "matched_tokens": [
+        "WITNESS_M2_NESTING_LIMIT_BYPASS",
+        "WITNESS_M2_NESTING_LIMIT_BYPASS"
+      ],
+      "missing_tokens": [],
+      "detail": "bug rejected with rc=1 and matched witness token(s): ['WITNESS_M2_NESTING_LIMIT_BYPASS', 'WITNESS_M2_NESTING_LIMIT_BYPASS']",
+      "stdout_tail": "WITNESS_M2_NESTING_LIMIT_BYPASS: accepted struct chain exceeding nestingLimit",
+      "stderr_tail": ""
+    }
+  ],
+  "generated_utc": "2026-12-26T01:52:38Z",
+  "gpu_vram_mib": 0,
+  "read_only": true,
+  "receipt_written": false,
+  "receipt_path": null,
+  "write_blocked_reason": null
+}

@@ -1,0 +1,38 @@
+--- a/c++/src/capnp/schema-loader.c++
++++ b/c++/src/capnp/schema-loader.c++
+@@ -427,9 +427,8 @@
+       VALIDATE_SCHEMA(structNode.getDiscriminantCount() <= fields.size(),
+                       "struct can't have more union fields than total fields");
+ 
+-      VALIDATE_SCHEMA(
+-          (static_cast<uint64_t>(structNode.getDiscriminantOffset()) + 1) * 16 <= dataSizeInBits,
+-          "union discriminant is out-of-bounds");
++      VALIDATE_SCHEMA((structNode.getDiscriminantOffset() + 1) * 16 <= dataSizeInBits,
++                      "union discriminant is out-of-bounds");
+     }
+ 
+     membersByDiscriminant = loader.arena.allocateArray<uint16_t>(fields.size());
+@@ -462,7 +461,7 @@
+ 
+         membersByDiscriminant[discriminantPos++] = index;
+       } else {
+-        VALIDATE_SCHEMA(nonDiscriminantPos < fields.size(),
++        VALIDATE_SCHEMA(nonDiscriminantPos <= fields.size(),
+                         "discriminantCount did not match fields");
+         membersByDiscriminant[nonDiscriminantPos++] = index;
+       }
+@@ -474,11 +473,10 @@
+           uint fieldBits = 0;
+           bool fieldIsPointer = false;
+           validate(slot.getType(), slot.getDefaultValue(), &fieldBits, &fieldIsPointer);
+-          uint64_t offset = slot.getOffset();
+-          VALIDATE_SCHEMA(fieldBits * (offset + 1) <= dataSizeInBits &&
+-                          fieldIsPointer * (offset + 1) <= pointerCount,
++          VALIDATE_SCHEMA(fieldBits * (slot.getOffset() + 1) <= dataSizeInBits &&
++                          fieldIsPointer * (slot.getOffset() + 1) <= pointerCount,
+                           "field offset out-of-bounds",
+-                          offset, dataSizeInBits, pointerCount);
++                          slot.getOffset(), dataSizeInBits, pointerCount);
+ 
+           break;
+         }

@@ -1,0 +1,45 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "CapnProtoCodeCert: Pure-Init Lean 4.37.0 & C++17 ASan+UBSan Real-Code Formal Verification Suite for capnproto/capnproto (v1.6.1)",
+  "version": "1.0.0",
+  "datePublished": "2026-12-26",
+  "dateModified": "2026-12-26",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC0-1.0",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "codeRepository": "https://github.com/inSeas0n/capnproto-codecert",
+  "url": "https://jordanendres.com",
+  "programmingLanguage": [
+    "Lean 4",
+    "C++",
+    "Python"
+  ],
+  "runtimePlatform": "Lean 4.37.0 (Pure Init) + WSL2 Ubuntu clang++ 18.1.3 (-std=c++17 -fsanitize=address,undefined) + Python 3",
+  "author": [
+    {
+      "@type": "Person",
+      "@id": "https://orcid.org/0009-0007-1081-324X",
+      "givenName": "Jordan D.",
+      "familyName": "Endres",
+      "email": "jdendres93@gmail.com",
+      "url": "https://jordanendres.com"
+    }
+  ],
+  "keywords": [
+    "capnproto",
+    "kj-http",
+    "websocket",
+    "C++17",
+    "ASan",
+    "UBSan",
+    "Lean 4",
+    "formal verification",
+    "bug injection",
+    "ConstellationCore",
+    "Palomar"
+  ],
+  "description": "Pure-Init Lean 4 (v4.37.0, 0 Mathlib, 0 sorry) real-code formal verification and C++17 ASan+UBSan BugInjection suite for capnproto/capnproto tag v1.6.1 (commit 354f098fb7c927abedfcf5cc1b913bbe3abc28db) consuming ConstellationCore v1.8.0 (8/13 core pillars, 33 canon refs, PIN_VERIFIED): 120 project-owned public theorems (104 zero-axiom, 16 [propext]) + 368 vendored canon = 488 total, 25 Challenge.lean examples / 56 axiom pins, 200/200 live 45-TU parity vectors (100 accept + 100 reject, r = 1.0, max_abs_drift = 0.0, 0 extern \"C\"), 10/10 isolated TempDir CVE-reintro kills (H1-H8 + M1-M2), 10/10 lowercase neg/ rejections, and 2.0428% Tier-1 Dual-TCB (104 / 5,091 project LOC; 10,260 full-repo LOC, 1.0136%, 0-LOC delta vs rc trust-audit boundary). Independent personal research by Jordan D. Endres with AI assistance from Gemini 4 Neon (XHigh); not affiliated with, endorsed by, or sponsored by Cloudflare, Sandstorm Development Group, the Cap'n Proto maintainers, Google LLC, or Google DeepMind."
+}

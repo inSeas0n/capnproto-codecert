@@ -1,0 +1,14 @@
+{
+  "case_id": "H1",
+  "category": "Historical",
+  "advisory_id": "CVE-2022-46149",
+  "ghsa_id": "GHSA-qqff-4vw4-f6hx",
+  "target_files": [
+    "c++/src/capnp/layout.c++",
+    "c++/src/capnp/layout.h"
+  ],
+  "patch": "patches/H1.diff",
+  "patch_sha256": "6887b8a9d33cc8a3bbebce4b1697cbec3476f3ead53882d18ae426d5e41bcf0a",
+  "lean_disproof_theorem": "CapnProtoCodeCert.BugInjection.Historical.H1.buggy_not_safe",
+  "expected_witness_token": "WITNESS_H1_LIST_BUILDER_OFFSET_OOB"
+}
